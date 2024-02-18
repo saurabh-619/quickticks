@@ -1,15 +1,13 @@
-import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
-import { HomeScreenProps } from "../navigation";
+import { Layout, PageTitle } from "@components";
 import React from "react";
+import { StyleSheet } from "react-native";
+import { HomeScreenProps } from "../navigation";
 
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   return (
-    <View>
-      <Text style={styles.text}>HomeScreen</Text>
-      <TouchableOpacity onPress={() => navigation.replace("WELCOME")}>
-        <Text style={{ color: "red" }}>Go to welcome</Text>
-      </TouchableOpacity>
-    </View>
+    <Layout>
+      <PageTitle title="monday" />
+    </Layout>
   );
 };
 

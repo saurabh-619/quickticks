@@ -1,6 +1,23 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true
+    "strict": true,
+    "baseUrl": "./src",
+    "paths": {
+      "@hooks": ["./hooks"],
+      "@hooks/*": ["./hooks/*"],
+      "@components": ["./components"],
+      "@components/*": ["./components/*"],
+      "@navigation": ["./navigation"],
+      "@navigation/*": ["./navigation/*"],
+      "@screens": ["./screens"],
+      "@screens/*": ["./screens/*"],
+      "@styles": ["./styles"],
+      "@styles/*": ["./styles/*"],
+      "@theme": ["./theme"],
+      "@theme/*": ["./theme/*"],
+      "@utils": ["./utils"],
+      "@utils/*": ["./utils/*"]
+    }
   }
 }

@@ -6,6 +6,7 @@ import { useAppFonts } from "../../hooks/useAppFonts";
 import { HomeScreen, WelcomeScreen } from "../../screens";
 import { rootScreenOptions } from "../constants";
 import { RootStackParamList } from "../types";
+import { StatusBar } from "expo-status-bar";
 
 const RootStack = createStackNavigator<RootStackParamList>();
 

@@ -1,4 +1,4 @@
-const COLORS = {
+export const COLORS = {
   brand: "#8CE587", // primary
   black: "#000000",
   white: "#ffffff",
