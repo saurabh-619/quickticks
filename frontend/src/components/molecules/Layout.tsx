@@ -16,7 +16,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: getUISize(3),
-    paddingVertical: getUISize(5),
+    paddingTop: getUISize(3),
+    paddingBottom: getUISize(5),
     backgroundColor: appStyleConstants.bgColor,
   },
 });
