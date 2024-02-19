@@ -4,6 +4,7 @@
     "strict": true,
     "baseUrl": "./src",
     "paths": {
+      "@assets/*": ["../assets/*"],
       "@hooks": ["./hooks"],
       "@hooks/*": ["./hooks/*"],
       "@components": ["./components"],

@@ -13,12 +13,12 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 
-interface CTAProps {
+interface CTAButtonProps {
   text: string;
   onClick: (event: GestureResponderEvent) => void;
 }
 
-const CTA: React.FC<CTAProps> = ({ text, onClick }) => {
+const CTAButton: React.FC<CTAButtonProps> = ({ text, onClick }) => {
   const scaleAndOpacity = useSharedValue({ scale: 1, opacity: 1 });
 
   const handlePressIn = (event: GestureResponderEvent) => {
@@ -31,7 +31,6 @@ const CTA: React.FC<CTAProps> = ({ text, onClick }) => {
 
   const handlePressOut = (event: GestureResponderEvent) => {
     scaleAndOpacity.value = withSpring({ scale: 1, opacity: 1 });
-    onClick(event);
   };
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -48,7 +47,7 @@ const CTA: React.FC<CTAProps> = ({ text, onClick }) => {
   );
 };
 
-export default CTA;
+export default CTAButton;
 
 const styles = StyleSheet.create({
   cta: {

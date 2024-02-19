@@ -1,2 +1,3 @@
 export { default as PageTitle } from "./PageTitle";
-export { default as CTA } from "./CTA";
+export { default as CTAButton } from "./CTAButton";
+export { default as FadeView } from "./FadeView";

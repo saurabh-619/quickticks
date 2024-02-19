@@ -1,4 +1,4 @@
-import { CTA, Content, Layout, PageTitle } from "@components";
+import { CTAButton, Content, Layout, PageTitle } from "@components";
 import React from "react";
 import { StyleSheet } from "react-native";
 import { HomeScreenProps } from "../navigation";
@@ -11,7 +11,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
       <Content>
         <PageTitle title="monday" />
       </Content>
-      <CTA text="add a new todo" onClick={handleAddTodo} />
+      <CTAButton text="add a new todo" onClick={handleAddTodo} />
     </Layout>
   );
 };

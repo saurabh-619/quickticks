@@ -4,9 +4,8 @@ import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAppFonts } from "../../hooks/useAppFonts";
 import { HomeScreen, WelcomeScreen } from "../../screens";
-import { rootScreenOptions } from "../constants";
+import { navigationContainerTheme, rootScreenOptions } from "../constants";
 import { RootStackParamList } from "../types";
-import { StatusBar } from "expo-status-bar";
 
 const RootStack = createStackNavigator<RootStackParamList>();
 
@@ -19,7 +18,7 @@ const RootNavigation = () => {
 
   return (
     <SafeAreaView style={styles.navHack} onLayout={onLayoutRootView}>
-      <NavigationContainer>
+      <NavigationContainer theme={navigationContainerTheme}>
         <RootStack.Navigator
           initialRouteName="WELCOME"
           screenOptions={rootScreenOptions}
