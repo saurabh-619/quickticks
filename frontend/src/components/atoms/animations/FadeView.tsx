@@ -1,3 +1,4 @@
+import { CustomStyle } from "@utils/types";
 import React, { useEffect, useMemo } from "react";
 import Animated, {
   useAnimatedStyle,
@@ -18,6 +19,7 @@ interface FadeViewProps {
   duration?: number;
   delay?: number;
   dir?: FADEDIRECTIONS;
+  style?: CustomStyle;
   children?: React.ReactNode;
 }
 
@@ -27,11 +29,12 @@ const FadeView: React.FC<FadeViewProps> = ({
   delay = 0,
   duration = 1000,
   dir = FADEDIRECTIONS.Y,
+  style,
   children,
 }) => {
   const offsetAndOpacity = useSharedValue({
     offset: initialOffset,
-    opacity: 0.65,
+    opacity: 0,
   });
 
   const animatedStyles = useAnimatedStyle(() => ({
@@ -44,7 +47,6 @@ const FadeView: React.FC<FadeViewProps> = ({
   }));
 
   useEffect(() => {
-    console.log("yello");
     offsetAndOpacity.value = withDelay(
       delay,
       withTiming(
@@ -57,7 +59,9 @@ const FadeView: React.FC<FadeViewProps> = ({
     );
   }, []);
 
-  return <Animated.View style={animatedStyles}>{children}</Animated.View>;
+  return (
+    <Animated.View style={[style, animatedStyles]}>{children}</Animated.View>
+  );
 };
 
 export default FadeView;

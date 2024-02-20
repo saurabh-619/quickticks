@@ -15,22 +15,32 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
   return (
     <Layout>
       <Content>
+        <FadeView style={styles.circleLeft}>
+          <Image source={circleImgSource} />
+        </FadeView>
+        <FadeView style={styles.circleRight}>
+          <Image source={circleImgSource} />
+        </FadeView>
         <FadeView>
           <Text style={styles.appName}>quickticks</Text>
-          <View style={styles.wrapper}>
+        </FadeView>
+        <View style={styles.wrapper}>
+          <FadeView delay={500}>
             <Text style={styles.title}>welcome to quicktick!</Text>
+          </FadeView>
+          <FadeView delay={800}>
             <Text style={styles.body}>
               experience elegance and simplicity in task management. stay
               organized, stay productive. let quicktick be your daily companion
               for achieving tasks with grace and efficiency. ready to embark on
               your productivity journey? let's begin!
             </Text>
-          </View>
-        </FadeView>
-        <Image source={circleImgSource} style={styles.circleRight} />
-        <Image source={circleImgSource} style={styles.circleLeft} />
+          </FadeView>
+        </View>
       </Content>
-      <CTAButton text="get started" onClick={onCTAClick} />
+      <FadeView delay={1500}>
+        <CTAButton text="get started" onClick={onCTAClick} />
+      </FadeView>
     </Layout>
   );
 };
