@@ -20,7 +20,7 @@ const RootNavigation = () => {
     <SafeAreaView style={styles.navHack} onLayout={onLayoutRootView}>
       <NavigationContainer theme={navigationContainerTheme}>
         <RootStack.Navigator
-          initialRouteName="WELCOME"
+          initialRouteName="HOME"
           screenOptions={rootScreenOptions}
         >
           <RootStack.Screen name="WELCOME" component={WelcomeScreen} />

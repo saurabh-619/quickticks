@@ -1,10 +1,9 @@
 import { CustomStyle } from "@utils/types";
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect } from "react";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withDelay,
-  withSpring,
   withTiming,
 } from "react-native-reanimated";
 

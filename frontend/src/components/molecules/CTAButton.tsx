@@ -7,11 +7,7 @@ import {
   StyleSheet,
   Text,
 } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from "react-native-reanimated";
+import { ScalableTouchView } from "../atoms";
 
 interface CTAButtonProps {
   text: string;
@@ -19,31 +15,12 @@ interface CTAButtonProps {
 }
 
 const CTAButton: React.FC<CTAButtonProps> = ({ text, onClick }) => {
-  const scaleAndOpacity = useSharedValue({ scale: 1, opacity: 1 });
-
-  const handlePressIn = (event: GestureResponderEvent) => {
-    scaleAndOpacity.value = withSpring(
-      { scale: 0.98, opacity: 0.75 },
-      { damping: 10 }
-    );
-    onClick(event);
-  };
-
-  const handlePressOut = (event: GestureResponderEvent) => {
-    scaleAndOpacity.value = withSpring({ scale: 1, opacity: 1 });
-  };
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scaleAndOpacity.value.scale }],
-    opacity: scaleAndOpacity.value.opacity,
-  }));
-
   return (
-    <Animated.View style={[styles.cta, animatedStyle]}>
-      <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut}>
+    <ScalableTouchView>
+      <Pressable style={styles.cta} onPress={onClick}>
         <Text style={styles.text}>{text}</Text>
       </Pressable>
-    </Animated.View>
+    </ScalableTouchView>
   );
 };
 
