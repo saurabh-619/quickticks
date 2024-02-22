@@ -3,17 +3,29 @@ import React from "react";
 import { PageTitle, Progress } from "@components";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import { getUISize } from "@styles";
+import { useDayContext } from "@hooks";
 
 const Header = () => {
-  const tasks = [];
+  const { dayData } = useDayContext();
+
+  if (!dayData) return null;
+
+  const getCompletedTasksText = () => {
+    if (dayData.todos.length === 0) return 0;
+    return Math.floor(dayData.todos.length * dayData.progress);
+  };
+  const getTotalTasksText = () => {
+    return !!dayData.todos.length && `/${dayData.todos.length}`;
+  };
 
   return (
     <View>
       <PageTitle title="monday," subtitle="10 feb" />
       <Text style={styles.tasksCount}>
-        0{!!tasks.length && `/${tasks.length}`} TASKS
+        {getCompletedTasksText()}
+        {getTotalTasksText()} TASKS
       </Text>
-      <Progress value={0.1} style={styles.progress} />
+      <Progress value={dayData.progress} style={styles.progress} />
     </View>
   );
 };

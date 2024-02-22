@@ -1,6 +1,6 @@
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
-import { CustomStyle } from "@utils/types";
+import { CustomStyle } from "@utils";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 

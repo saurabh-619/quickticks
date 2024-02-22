@@ -1,4 +1,4 @@
-import { CustomStyle } from "@utils/types";
+import { CustomStyle } from "@utils";
 import React, { useEffect } from "react";
 import Animated, {
   useAnimatedStyle,

@@ -2,10 +2,11 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useAppFonts } from "../../hooks/useAppFonts";
 import { HomeScreen, WelcomeScreen } from "../../screens";
 import { navigationContainerTheme, rootScreenOptions } from "../constants";
 import { RootStackParamList } from "../types";
+import { useAppFonts } from "@hooks";
+import { DayProvider } from "@context";
 
 const RootStack = createStackNavigator<RootStackParamList>();
 
@@ -17,17 +18,19 @@ const RootNavigation = () => {
   }
 
   return (
-    <SafeAreaView style={styles.navHack} onLayout={onLayoutRootView}>
-      <NavigationContainer theme={navigationContainerTheme}>
-        <RootStack.Navigator
-          initialRouteName="HOME"
-          screenOptions={rootScreenOptions}
-        >
-          <RootStack.Screen name="WELCOME" component={WelcomeScreen} />
-          <RootStack.Screen name="HOME" component={HomeScreen} />
-        </RootStack.Navigator>
-      </NavigationContainer>
-    </SafeAreaView>
+    <DayProvider>
+      <SafeAreaView style={styles.navHack} onLayout={onLayoutRootView}>
+        <NavigationContainer theme={navigationContainerTheme}>
+          <RootStack.Navigator
+            initialRouteName="HOME"
+            screenOptions={rootScreenOptions}
+          >
+            <RootStack.Screen name="WELCOME" component={WelcomeScreen} />
+            <RootStack.Screen name="HOME" component={HomeScreen} />
+          </RootStack.Navigator>
+        </NavigationContainer>
+      </SafeAreaView>
+    </DayProvider>
   );
 };
 

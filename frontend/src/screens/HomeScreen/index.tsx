@@ -4,18 +4,22 @@ import React from "react";
 import { StyleSheet } from "react-native";
 import { Header } from "./components";
 import { EmptyTodoList } from "./components/atoms";
+import { useDayContext } from "@hooks";
 
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
-  const tasks = [];
+  const { dayData } = useDayContext();
+
   const handleAddTodo = (e: any) => {};
+
+  if (!dayData) return null;
 
   return (
     <Layout>
       <Content>
         <Header />
-        {tasks.length ? null : <EmptyTodoList />}
+        {dayData.todos.length ? null : <EmptyTodoList />}
       </Content>
-      {!!tasks.length && (
+      {!!dayData.todos.length && (
         <CTAButton text="add a new todo" onClick={handleAddTodo} />
       )}
     </Layout>

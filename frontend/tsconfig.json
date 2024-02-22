@@ -9,6 +9,7 @@
       "@hooks/*": ["./hooks/*"],
       "@components": ["./components"],
       "@components/*": ["./components/*"],
+      "@context": ["./context"],
       "@navigation": ["./navigation"],
       "@navigation/*": ["./navigation/*"],
       "@screens": ["./screens"],
