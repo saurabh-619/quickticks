@@ -3,6 +3,7 @@ export type NotRequired = string | null;
 export type TodoPriority = "LOWEST" | "LOW" | "MEDIUM" | "HIGH" | "HIGHEST";
 
 export type SubTodo = {
+  id: string;
   title: string;
   completedAt: NotRequired;
   updatedAt: NotRequired;
@@ -10,6 +11,7 @@ export type SubTodo = {
 };
 
 export type Todo = {
+  id: string;
   title: string;
   priority: TodoPriority;
   sendNotification: boolean;
@@ -28,4 +30,9 @@ export type QuickTickDayData = {
   progress: number;
   startedAt: string;
   completedAt: NotRequired;
+};
+
+export type TodoListSectionItem = {
+  priority: TodoPriority;
+  todos: Todo[];
 };

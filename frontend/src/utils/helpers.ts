@@ -1,4 +1,4 @@
-import { QuickTickDayData } from "./schema";
+import { QuickTickDayData, TodoPriority } from "./schema";
 
 export const seedData: QuickTickDayData = {
   startedAt: "2024-02-22T17:45:41.057Z",
@@ -6,17 +6,20 @@ export const seedData: QuickTickDayData = {
   completedAt: null,
   todos: [
     {
+      id: "cbcvbcvb",
       title: "Complete project",
       priority: "HIGH",
       sendNotification: true,
       subTodos: [
         {
+          id: "asfasf",
           title: "Write code",
           completedAt: "2024-02-09T08:00:00Z",
           updatedAt: null,
           deletedAt: null,
         },
         {
+          id: "frgretew",
           title: "Test functionality",
           completedAt: "2024-02-09T10:00:00Z",
           updatedAt: null,
@@ -32,17 +35,20 @@ export const seedData: QuickTickDayData = {
       completedAt: "2024-02-08T16:00:00Z",
     },
     {
+      id: "reterrter",
       title: "Buy groceries",
       priority: "MEDIUM",
       sendNotification: false,
       subTodos: [
         {
+          id: "xcvxcvxcv",
           title: "Buy milk",
           completedAt: "2024-02-08T18:00:00Z",
           updatedAt: null,
           deletedAt: null,
         },
         {
+          id: "stwerwe",
           title: "Buy eggs",
           completedAt: "2024-02-08T18:00:00Z",
           updatedAt: null,
@@ -58,23 +64,27 @@ export const seedData: QuickTickDayData = {
       completedAt: "2024-02-08T18:00:00Z",
     },
     {
+      id: "sfgdfgdf",
       title: "Workout",
       priority: "HIGH",
       sendNotification: true,
       subTodos: [
         {
+          id: "ewrwe2",
           title: "Warm-up",
           completedAt: "2024-02-08T08:00:00Z",
           updatedAt: null,
           deletedAt: null,
         },
         {
+          id: "12412",
           title: "Cardio",
           completedAt: "2024-02-08T09:00:00Z",
           updatedAt: null,
           deletedAt: null,
         },
         {
+          id: "cvbcvb",
           title: "Strength training",
           completedAt: null,
           updatedAt: null,
@@ -90,23 +100,27 @@ export const seedData: QuickTickDayData = {
       completedAt: null,
     },
     {
+      id: "xvbcvb",
       title: "Read book",
       priority: "MEDIUM",
       sendNotification: false,
       subTodos: [
         {
+          id: "gfhfghf",
           title: "Chapter 1",
           completedAt: "2024-02-08T20:00:00Z",
           updatedAt: null,
           deletedAt: null,
         },
         {
+          id: "rew2qrc",
           title: "Chapter 2",
           completedAt: null,
           updatedAt: null,
           deletedAt: null,
         },
         {
+          id: "vbngfbf",
           title: "Chapter 3",
           completedAt: null,
           updatedAt: null,
@@ -123,17 +137,20 @@ export const seedData: QuickTickDayData = {
       completedAt: null,
     },
     {
+      id: "gfbfg",
       title: "Learn new skill",
       priority: "LOW",
       sendNotification: false,
       subTodos: [
         {
+          id: "213was",
           title: "Research",
           completedAt: "2024-02-09T13:00:00Z",
           updatedAt: null,
           deletedAt: null,
         },
         {
+          id: "142qdsac",
           title: "Practice",
           completedAt: "2024-02-09T16:00:00Z",
           updatedAt: null,
@@ -150,3 +167,11 @@ export const seedData: QuickTickDayData = {
     },
   ],
 };
+
+export const allPriorities: TodoPriority[] = [
+  "LOWEST",
+  "LOW",
+  "MEDIUM",
+  "HIGH",
+  "HIGHEST",
+];

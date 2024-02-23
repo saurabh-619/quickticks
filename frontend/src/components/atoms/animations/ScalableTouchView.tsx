@@ -13,6 +13,8 @@ interface ScalableTouchViewProps {
   animatedOpacity?: number;
   delay?: number;
   delayPressOut?: number;
+  onPress?: Function;
+  style?: CustomStyle;
   children?: React.ReactNode;
 }
 
@@ -21,6 +23,8 @@ const ScalableTouchView: React.FC<ScalableTouchViewProps> = ({
   animatedOpacity = 0.9,
   delay = 0,
   delayPressOut = 150,
+  onPress,
+  style,
   children,
 }) => {
   const scaleAndOpacity = useSharedValue({ scale: 1, opacity: 1 });
@@ -33,6 +37,7 @@ const ScalableTouchView: React.FC<ScalableTouchViewProps> = ({
         { damping: 3 }
       )
     );
+    onPress?.();
   };
 
   const handlePressOut = () => {
@@ -50,7 +55,7 @@ const ScalableTouchView: React.FC<ScalableTouchViewProps> = ({
       onPressOut={handlePressOut}
       delayPressOut={delayPressOut}
     >
-      <Animated.View style={animatedStyle}>{children}</Animated.View>
+      <Animated.View style={[animatedStyle, style]}>{children}</Animated.View>
     </TouchableWithoutFeedback>
   );
 };

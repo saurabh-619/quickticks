@@ -2,7 +2,7 @@ import { CTAButton, Content, Layout } from "@components";
 import { HomeScreenProps } from "@navigation";
 import React from "react";
 import { StyleSheet } from "react-native";
-import { Header } from "./components";
+import { Header, TodoList } from "./components";
 import { EmptyTodoList } from "./components/atoms";
 import { useDayContext } from "@hooks";
 
@@ -17,7 +17,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
     <Layout>
       <Content>
         <Header />
-        {dayData.todos.length ? null : <EmptyTodoList />}
+        {dayData.todos.length ? <TodoList /> : <EmptyTodoList />}
       </Content>
       {!!dayData.todos.length && (
         <CTAButton text="add a new todo" onClick={handleAddTodo} />
