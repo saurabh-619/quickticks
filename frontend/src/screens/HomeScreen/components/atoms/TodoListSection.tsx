@@ -3,7 +3,7 @@ import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import { TodoListSectionItem } from "@utils/schema";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import TodoItem from "./TodoItem";
+import TodoItem from "../TodoItem";
 
 interface TodoListSectionProps {
   data: TodoListSectionItem;

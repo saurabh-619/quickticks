@@ -3,7 +3,7 @@ import { HomeScreenProps } from "@navigation";
 import React from "react";
 import { StyleSheet } from "react-native";
 import { Header, TodoList } from "./components";
-import { EmptyTodoList } from "./components/atoms";
+import { EmptyTodoList } from "./components";
 import { useDayContext } from "@hooks";
 
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {

@@ -26,7 +26,7 @@ const Progress: React.FC<ProgressProps> = ({ value = 0.0, style }) => {
     animatedWidth.value = withTiming(value * 100, {
       duration: 1500,
     });
-  }, []);
+  }, [value]);
 
   return (
     <View style={[styles.basic, styles.bg, style]}>

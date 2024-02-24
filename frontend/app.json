@@ -4,6 +4,8 @@
     "slug": "quickticks",
     "version": "1.0.0",
     "orientation": "portrait",
+    "owner": "saurabh-107",
+    "githubUrl": "https://github.com/saurabh-619/quickticks",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
     "splash": {

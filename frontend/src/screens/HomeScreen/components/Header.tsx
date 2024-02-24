@@ -14,6 +14,7 @@ const Header = () => {
     if (dayData.todos.length === 0) return 0;
     return Math.floor(dayData.todos.length * dayData.progress);
   };
+
   const getTotalTasksText = () => {
     return !!dayData.todos.length && `/${dayData.todos.length}`;
   };

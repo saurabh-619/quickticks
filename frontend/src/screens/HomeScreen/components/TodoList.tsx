@@ -3,7 +3,7 @@ import { allPriorities } from "@utils";
 import { TodoListSectionItem, TodoPriority } from "@utils/schema";
 import React, { useCallback, useMemo } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
-import { TodoListSection } from "./atoms";
+import TodoListSection from "./atoms/TodoListSection";
 
 const TodoList = () => {
   const { dayData } = useDayContext();
@@ -30,7 +30,13 @@ const TodoList = () => {
 
   return (
     <View style={styles.container}>
-      <FlatList data={data} renderItem={renderItem} />
+      <FlatList
+        data={data}
+        keyExtractor={(item) => item.priority}
+        renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
+        overScrollMode="never"
+      />
     </View>
   );
 };

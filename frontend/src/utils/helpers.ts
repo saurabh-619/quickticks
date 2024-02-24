@@ -1,4 +1,4 @@
-import { QuickTickDayData, TodoPriority } from "./schema";
+import { QuickTickDayData, Todo, TodoPriority } from "./schema";
 
 export const seedData: QuickTickDayData = {
   startedAt: "2024-02-22T17:45:41.057Z",
@@ -11,20 +11,20 @@ export const seedData: QuickTickDayData = {
       priority: "HIGH",
       sendNotification: true,
       subTodos: [
-        {
-          id: "asfasf",
-          title: "Write code",
-          completedAt: "2024-02-09T08:00:00Z",
-          updatedAt: null,
-          deletedAt: null,
-        },
-        {
-          id: "frgretew",
-          title: "Test functionality",
-          completedAt: "2024-02-09T10:00:00Z",
-          updatedAt: null,
-          deletedAt: null,
-        },
+        // {
+        //   id: "asfasf",
+        //   title: "Write code",
+        //   completedAt: "2024-02-09T08:00:00Z",
+        //   updatedAt: null,
+        //   deletedAt: null,
+        // },
+        // {
+        //   id: "frgretew",
+        //   title: "Test functionality",
+        //   completedAt: "2024-02-09T10:00:00Z",
+        //   updatedAt: null,
+        //   deletedAt: null,
+        // },
       ],
       description: "Finish all tasks related to the project",
       emoji: "🚀",
@@ -40,20 +40,20 @@ export const seedData: QuickTickDayData = {
       priority: "MEDIUM",
       sendNotification: false,
       subTodos: [
-        {
-          id: "xcvxcvxcv",
-          title: "Buy milk",
-          completedAt: "2024-02-08T18:00:00Z",
-          updatedAt: null,
-          deletedAt: null,
-        },
-        {
-          id: "stwerwe",
-          title: "Buy eggs",
-          completedAt: "2024-02-08T18:00:00Z",
-          updatedAt: null,
-          deletedAt: null,
-        },
+        // {
+        //   id: "xcvxcvxcv",
+        //   title: "Buy milk",
+        //   completedAt: "2024-02-08T18:00:00Z",
+        //   updatedAt: null,
+        //   deletedAt: null,
+        // },
+        // {
+        //   id: "stwerwe",
+        //   title: "Buy eggs",
+        //   completedAt: "2024-02-08T18:00:00Z",
+        //   updatedAt: null,
+        //   deletedAt: null,
+        // },
       ],
       description: null,
       emoji: null,
@@ -175,3 +175,11 @@ export const allPriorities: TodoPriority[] = [
   "HIGH",
   "HIGHEST",
 ];
+
+export const getDayProgress = (todos: Todo[]) => {
+  const completedCount = todos.filter((todo) =>
+    Boolean(todo.completedAt)
+  ).length;
+  const progress = Number((completedCount / todos.length).toPrecision(3));
+  return progress;
+};
