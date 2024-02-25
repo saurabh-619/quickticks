@@ -1,16 +1,14 @@
 import { CustomStyle } from "@utils";
 import React, { useEffect } from "react";
 import Animated, {
+  EntryExitAnimationFunction,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
   withTiming,
 } from "react-native-reanimated";
 
-enum FADEDIRECTIONS {
-  X = "X",
-  Y = "Y",
-}
+type FADEDIRECTIONS = "X" | "Y";
 
 interface FadeViewProps {
   initialOffset?: number;
@@ -19,6 +17,7 @@ interface FadeViewProps {
   delay?: number;
   dir?: FADEDIRECTIONS;
   style?: CustomStyle;
+  exiting?: EntryExitAnimationFunction;
   children?: React.ReactNode;
 }
 
@@ -27,8 +26,9 @@ const FadeView: React.FC<FadeViewProps> = ({
   finalOffset = 0,
   delay = 0,
   duration = 1000,
-  dir = FADEDIRECTIONS.Y,
+  dir = "Y",
   style,
+  exiting,
   children,
 }) => {
   const offsetAndOpacity = useSharedValue({
@@ -39,7 +39,7 @@ const FadeView: React.FC<FadeViewProps> = ({
   const animatedStyles = useAnimatedStyle(() => ({
     opacity: offsetAndOpacity.value.opacity,
     transform: [
-      dir === FADEDIRECTIONS.X
+      dir === "X"
         ? { translateX: offsetAndOpacity.value.offset }
         : { translateY: offsetAndOpacity.value.offset },
     ],
@@ -59,7 +59,9 @@ const FadeView: React.FC<FadeViewProps> = ({
   }, []);
 
   return (
-    <Animated.View style={[style, animatedStyles]}>{children}</Animated.View>
+    <Animated.View style={[style, animatedStyles]} exiting={exiting}>
+      {children}
+    </Animated.View>
   );
 };
 

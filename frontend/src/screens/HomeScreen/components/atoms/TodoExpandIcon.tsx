@@ -1,6 +1,7 @@
-import ChevronDownIcon from "@assets/images/icons/down.svg";
-import ChevronUpIcon from "@assets/images/icons/up.svg";
+import ChevronDownIcon from "@assets/images/icons/chevron-down.svg";
+import ChevronUpIcon from "@assets/images/icons/chevron-up.svg";
 import { getUISize } from "@styles";
+import { CustomStyle } from "@utils";
 import React from "react";
 import { StyleSheet, TouchableWithoutFeedback } from "react-native";
 import Animated, {
@@ -14,12 +15,16 @@ import Animated, {
 interface TodoExpandIconProps {
   isExpanded: boolean;
   handleClick: () => void;
+  iconStyle?: CustomStyle;
+  bgStyle?: CustomStyle;
   [x: string]: any;
 }
 
 const TodoExpandIcon: React.FC<TodoExpandIconProps> = ({
   isExpanded,
   handleClick,
+  iconStyle,
+  bgStyle,
   ...props
 }) => {
   const opacity = useSharedValue(1);
@@ -38,11 +43,11 @@ const TodoExpandIcon: React.FC<TodoExpandIconProps> = ({
 
   return (
     <TouchableWithoutFeedback onPress={handleOnPress}>
-      <Animated.View style={[styles.iconBg, animatedStyle]}>
+      <Animated.View style={[bgStyle, animatedStyle]}>
         {isExpanded ? (
-          <ChevronUpIcon {...props} />
+          <ChevronUpIcon {...props} style={iconStyle} />
         ) : (
-          <ChevronDownIcon {...props} />
+          <ChevronDownIcon {...props} style={iconStyle} />
         )}
       </Animated.View>
     </TouchableWithoutFeedback>
@@ -50,12 +55,3 @@ const TodoExpandIcon: React.FC<TodoExpandIconProps> = ({
 };
 
 export default TodoExpandIcon;
-
-const styles = StyleSheet.create({
-  iconBg: {
-    marginLeft: "auto",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: getUISize(1),
-  },
-});

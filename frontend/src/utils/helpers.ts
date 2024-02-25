@@ -1,4 +1,4 @@
-import { QuickTickDayData, Todo, TodoPriority } from "./schema";
+import { QuickTickDayData, SubTodo, Todo, TodoPriority } from "./schema";
 
 export const seedData: QuickTickDayData = {
   startedAt: "2024-02-22T17:45:41.057Z",
@@ -182,4 +182,12 @@ export const getDayProgress = (todos: Todo[]) => {
   ).length;
   const progress = Number((completedCount / todos.length).toPrecision(3));
   return progress;
+};
+
+export const areAllCompleted = (todos: SubTodo[]) => {
+  return todos.every((todo) => Boolean(todo.completedAt));
+};
+
+export const isAtleastOneUncompleted = (todos: SubTodo[]) => {
+  return todos.some((todo) => todo.completedAt === null);
 };
