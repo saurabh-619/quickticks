@@ -1,15 +1,15 @@
 import { CTAButton, Content, Layout } from "@components";
+import { useDayContext } from "@hooks";
 import { HomeScreenProps } from "@navigation";
 import React from "react";
-import { StyleSheet } from "react-native";
-import { Header, TodoList } from "./components";
-import { EmptyTodoList } from "./components";
-import { useDayContext } from "@hooks";
+import { EmptyTodoList, Header, TodoList } from "./components";
 
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const { dayData } = useDayContext();
 
-  const handleAddTodo = (e: any) => {};
+  const handleAddTodo = (e: any) => {
+    navigation.push('ADD_TODO')
+  };
 
   if (!dayData) return null;
 
@@ -27,5 +27,3 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
 };
 
 export default HomeScreen;
-
-const styles = StyleSheet.create({});

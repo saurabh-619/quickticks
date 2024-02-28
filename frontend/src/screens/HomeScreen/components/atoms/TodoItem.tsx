@@ -19,7 +19,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
   const [isTodoExpanded, setIsTodoExpanded] = useState(false);
 
   const handleTodoCircleClicked = () => {
-    if (Boolean(todo.completedAt)) {
+    if (todo.completedAt) {
       markATodoUncompleted?.(todo.id);
     } else {
       markATodoCompleted?.(todo.id);
@@ -31,7 +31,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
   const toggleTodoExpand = () => setIsTodoExpanded((p) => !p);
 
   const getDoneStyle = (mandStyle: any) => {
-    return [mandStyle, ...(Boolean(todo.completedAt) ? [styles.doneTodo] : [])];
+    return [mandStyle, ...(todo.completedAt ? [styles.doneTodo] : [])];
   };
 
   return (
