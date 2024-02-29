@@ -1,39 +1,47 @@
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import React, { useState } from "react";
-import { COLORS, FONTFAMILY, FONTSIZES, metrics } from "@theme";
-import { getUISize } from "@styles";
-import { AppInput } from "@components/atoms/form";
 import { ScalableTouchView } from "@components";
+import { AppInput } from "@components/atoms/form";
+import { getUISize } from "@styles";
+import { COLORS, FONTFAMILY, FONTSIZES, metrics } from "@theme";
+import React, { useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import ReactNativeModal from "react-native-modal";
 
 interface AddSubTodoModalProps {
   visible: boolean;
   dismiss: any;
-  transparent?: boolean;
   onSubmit: (subTodoTitle: string) => void;
 }
 
 const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
   visible,
   dismiss,
-  transparent = true,
   onSubmit,
 }) => {
   const [value, setValue] = useState("");
 
   const handleOnChange = (text: string) => setValue(text);
 
+  const handleDismiss = () => {
+    dismiss();
+    setValue("");
+  };
+
   const handleAddNewSubTodoPress = () => {
     value && value.trim().length > 0 && onSubmit(value);
     setValue("");
-    dismiss();
   };
 
   return (
-    <Modal
-      animationType="slide"
-      visible={visible}
-      onRequestClose={dismiss}
-      transparent={transparent}
+    <ReactNativeModal
+      animationIn="fadeInUp"
+      animationOut="fadeOutDownBig"
+      isVisible={visible}
+      backdropOpacity={0.7}
+      onBackdropPress={dismiss}
+      onBackButtonPress={handleDismiss}
+      avoidKeyboard={true}
+      useNativeDriver={true}
+      useNativeDriverForBackdrop={true}
     >
       <View style={styles.container}>
         <View style={styles.modal}>
@@ -46,14 +54,17 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
               style={styles.input}
             />
           </View>
-          <ScalableTouchView>
-            <Pressable onPress={handleAddNewSubTodoPress}>
+          <View style={styles.ctasWrapper}>
+            <ScalableTouchView onPress={handleDismiss}>
+              <Text style={styles.cancelCTA}>cancel</Text>
+            </ScalableTouchView>
+            <ScalableTouchView onPress={handleAddNewSubTodoPress}>
               <Text style={styles.createNewCTA}>add</Text>
-            </Pressable>
-          </ScalableTouchView>
+            </ScalableTouchView>
+          </View>
         </View>
       </View>
-    </Modal>
+    </ReactNativeModal>
   );
 };
 
@@ -61,15 +72,12 @@ export default AddSubTodoModal;
 
 const styles = StyleSheet.create({
   container: {
-    height: metrics.screenHeight,
-    width: metrics.screenWidth,
-    backgroundColor: "transparent",
     justifyContent: "center",
     alignItems: "center",
   },
   modal: {
     height: 175,
-    width: "80%",
+    width: "90%",
     backgroundColor: COLORS.neutral[700],
     elevation: 5,
     paddingVertical: getUISize(2),
@@ -84,10 +92,20 @@ const styles = StyleSheet.create({
   input: {
     marginTop: getUISize(2),
   },
+  ctasWrapper: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    paddingVertical: getUISize(1),
+    gap: getUISize(2),
+  },
+  cancelCTA: {
+    color: COLORS.neutral[400],
+    fontFamily: FONTFAMILY.SEMIBOLD,
+    fontSize: FONTSIZES.TITLE2,
+  },
   createNewCTA: {
     color: COLORS.brand,
     fontFamily: FONTFAMILY.SEMIBOLD,
     fontSize: FONTSIZES.TITLE2,
-    textAlign: "right",
   },
 });

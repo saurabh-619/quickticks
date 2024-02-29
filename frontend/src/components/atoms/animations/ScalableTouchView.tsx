@@ -1,6 +1,6 @@
 import { CustomStyle } from "@utils";
 import React from "react";
-import { TouchableWithoutFeedback } from "react-native-gesture-handler";
+import { TouchableWithoutFeedback } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,

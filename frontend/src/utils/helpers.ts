@@ -1,3 +1,4 @@
+import { Keyboard } from "react-native";
 import { QuickTickDayData, SubTodo, Todo, TodoPriority } from "./schema";
 
 export const seedData: QuickTickDayData = {
@@ -195,3 +196,5 @@ export const areAllCompleted = (todos: SubTodo[]) => {
 export const isAtleastOneUncompleted = (todos: SubTodo[]) => {
   return todos.some((todo) => todo.completedAt === null);
 };
+
+export const dismissKeyBoard = () => Keyboard.dismiss();

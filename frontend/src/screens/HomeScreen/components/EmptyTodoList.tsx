@@ -2,7 +2,7 @@ import { ScalableTouchView } from "@components";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 const EmptyTodoList = () => {
   const handleAddNewTodoPress = () => {};
@@ -12,10 +12,8 @@ const EmptyTodoList = () => {
       <Text style={styles.noTodoText}>
         The calm before the productivity storm! Ready to kickstart your day?
       </Text>
-      <ScalableTouchView>
-        <Pressable onPress={handleAddNewTodoPress}>
-          <Text style={styles.createNewCTA}>+ add now</Text>
-        </Pressable>
+      <ScalableTouchView onPress={handleAddNewTodoPress}>
+        <Text style={styles.createNewCTA}>+ add now</Text>
       </ScalableTouchView>
     </View>
   );

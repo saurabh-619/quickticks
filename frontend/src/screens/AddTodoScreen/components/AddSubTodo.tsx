@@ -1,12 +1,19 @@
-import { Modal, StyleSheet, Text, View } from "react-native";
-import React, { useState } from "react";
 import PlusIcon from "@assets/images/icons/plus.svg";
-import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
-import { getUISize } from "@styles";
 import { ScalableTouchView } from "@components";
+import { getUISize } from "@styles";
+import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import React, { useState } from "react";
+import {
+  Keyboard,
+  StyleSheet,
+  Text,
+  TouchableHighlight,
+  View,
+} from "react-native";
+import uuid from "react-native-uuid";
 import AddSubTodoModal from "./AddSubTodoModal";
 import SubTodoItem, { SubTodoUI } from "./SubTodoItem";
-import uuid from "react-native-uuid";
+import { dismissKeyBoard } from "@utils";
 
 interface AddSubTodoProps {
   subTodos: SubTodoUI[];
@@ -16,12 +23,16 @@ interface AddSubTodoProps {
 const AddSubTodo: React.FC<AddSubTodoProps> = ({ subTodos, onChange }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
 
-  const closeModal = () => setIsModalVisible(false);
+  const closeModal = () => setTimeout(() => setIsModalVisible(false), 300);
 
   const showModal = () => setIsModalVisible(true);
 
   const handleAddSubTodo = (subTodoTitle: string) => {
-    onChange([...subTodos, { id: uuid.v4(), title: subTodoTitle }]);
+    closeModal();
+    setTimeout(
+      () => onChange([...subTodos, { id: uuid.v4(), title: subTodoTitle }]),
+      1300
+    );
   };
 
   const handleSubTodoRemove = (id: string) => () => {
