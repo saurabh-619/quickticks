@@ -9,7 +9,7 @@ import { StyleSheet, Text } from "react-native";
 import ScalableTouchView from "../animations/ScalableTouchView";
 
 interface DeadlineInputProps {
-  value?: string;
+  value: string | null;
   onSubmit: (newDeadline: string) => void;
 }
 

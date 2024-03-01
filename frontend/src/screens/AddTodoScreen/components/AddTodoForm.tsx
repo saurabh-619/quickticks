@@ -7,6 +7,8 @@ import { Formik } from "formik";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import AddSubTodo from "./AddSubTodo";
+import DescriptionRow from "./DescriptionRow";
+import NotificationRow from "./NotificationRow";
 
 interface AddTodoFormProps {
   onSubmit: any;
@@ -18,7 +20,9 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
       title: "",
       subTodos: [],
       priority: "",
-      deadline: "",
+      deadline: null,
+      sendNotification: false,
+      description: "",
     };
 
     return (
@@ -70,6 +74,19 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
                 value={values.deadline}
                 onSubmit={(newDeadline: string) =>
                   setFieldValue("deadline", newDeadline)
+                }
+              />
+              <NotificationRow
+                value={values.sendNotification}
+                onChange={(value: boolean) =>
+                  setFieldValue("sendNotification", value)
+                }
+              />
+              <DescriptionRow
+                title={values.title}
+                value={values.description}
+                onChange={(value: string) =>
+                  setFieldValue("description", value)
                 }
               />
             </View>

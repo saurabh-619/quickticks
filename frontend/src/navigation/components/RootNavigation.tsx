@@ -2,7 +2,12 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { AddTodoScreen, HomeScreen, WelcomeScreen } from "@screens";
+import {
+  AddTodoScreen,
+  DescriptionScreen,
+  HomeScreen,
+  WelcomeScreen,
+} from "@screens";
 import { navigationContainerTheme, rootScreenOptions } from "../constants";
 import { RootStackParamList } from "../types";
 import { useAppFonts } from "@hooks";
@@ -28,6 +33,10 @@ const RootNavigation = () => {
             <RootStack.Screen name="WELCOME" component={WelcomeScreen} />
             <RootStack.Screen name="HOME" component={HomeScreen} />
             <RootStack.Screen name="ADD_TODO" component={AddTodoScreen} />
+            <RootStack.Screen
+              name="DESCRIPTION"
+              component={DescriptionScreen}
+            />
           </RootStack.Navigator>
         </NavigationContainer>
       </SafeAreaView>
