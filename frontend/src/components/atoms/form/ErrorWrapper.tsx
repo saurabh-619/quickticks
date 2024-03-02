@@ -1,0 +1,26 @@
+import { getUISize } from "@styles";
+import React from "react";
+import { StyleSheet, View } from "react-native";
+import ErrorText from "./ErrorText";
+
+interface ErrorWrapperProps {
+  error?: string;
+  children?: React.ReactNode;
+}
+
+const ErrorWrapper: React.FC<ErrorWrapperProps> = ({ error, children }) => {
+  return (
+    <View style={styles.wrapper}>
+      {children}
+      {error && error.length > 0 && <ErrorText text={error} />}
+    </View>
+  );
+};
+
+export default ErrorWrapper;
+
+const styles = StyleSheet.create({
+  wrapper: {
+    gap: getUISize(1),
+  },
+});

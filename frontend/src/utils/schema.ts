@@ -1,13 +1,13 @@
-export type NotRequired = string | null;
+import { NotRequiredString } from "./types";
 
 export type TodoPriority = "LOWEST" | "LOW" | "MEDIUM" | "HIGH" | "HIGHEST";
 
 export type SubTodo = {
   id: string;
   title: string;
-  completedAt: NotRequired;
-  updatedAt: NotRequired;
-  deletedAt: NotRequired;
+  completedAt: NotRequiredString;
+  updatedAt: NotRequiredString;
+  deletedAt: NotRequiredString;
 };
 
 export type Todo = {
@@ -16,20 +16,20 @@ export type Todo = {
   priority: TodoPriority;
   sendNotification: boolean;
   subTodos: SubTodo[];
-  description: NotRequired;
-  emoji: NotRequired;
-  deadline: NotRequired;
+  description: NotRequiredString;
+  emoji: NotRequiredString;
+  deadline: NotRequiredString;
   createdAt: string;
-  updatedAt: NotRequired;
-  deletedAt: NotRequired;
-  completedAt: NotRequired;
+  updatedAt: NotRequiredString;
+  deletedAt: NotRequiredString;
+  completedAt: NotRequiredString;
 };
 
 export type QuickTickDayData = {
   todos: Todo[];
   progress: number;
   startedAt: string;
-  completedAt: NotRequired;
+  completedAt: NotRequiredString;
 };
 
 export type TodoListSectionItem = {

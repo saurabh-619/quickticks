@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   time: {
-    paddingTop: getUISize(1),
+    paddingTop: getUISize(0.5),
     fontFamily: FONTFAMILY.REGULAR,
     fontSize: FONTSIZES.CAPTION,
     color: COLORS.neutral[600],

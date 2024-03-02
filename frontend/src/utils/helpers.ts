@@ -1,5 +1,6 @@
 import { Keyboard } from "react-native";
 import { QuickTickDayData, SubTodo, Todo, TodoPriority } from "./schema";
+import uuid from "react-native-uuid";
 
 export const seedData: QuickTickDayData = {
   startedAt: "2024-02-22T17:45:41.057Z",
@@ -198,3 +199,7 @@ export const isAtleastOneUncompleted = (todos: SubTodo[]) => {
 };
 
 export const dismissKeyBoard = () => Keyboard.dismiss();
+
+export const nanoId = (len = 8) => {
+  return (uuid.v4() as string).substring(0, len);
+};

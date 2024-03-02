@@ -12,15 +12,22 @@ import {
 } from "react-native";
 import uuid from "react-native-uuid";
 import AddSubTodoModal from "./AddSubTodoModal";
-import SubTodoItem, { SubTodoUI } from "./SubTodoItem";
-import { dismissKeyBoard } from "@utils";
+import SubTodoItem from "./SubTodoItem";
+import { nanoId } from "@utils";
+import ErrorWrapper from "@components/atoms/form/ErrorWrapper";
+import { SubTodoUI } from "../types";
 
 interface AddSubTodoProps {
   subTodos: SubTodoUI[];
-  onChange: (newSubTodos: any[]) => void;
+  onChange: (newSubTodos: SubTodoUI[]) => void;
+  error?: string;
 }
 
-const AddSubTodo: React.FC<AddSubTodoProps> = ({ subTodos, onChange }) => {
+const AddSubTodo: React.FC<AddSubTodoProps> = ({
+  subTodos,
+  onChange,
+  error,
+}) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   const closeModal = () => setTimeout(() => setIsModalVisible(false), 300);
@@ -30,8 +37,12 @@ const AddSubTodo: React.FC<AddSubTodoProps> = ({ subTodos, onChange }) => {
   const handleAddSubTodo = (subTodoTitle: string) => {
     closeModal();
     setTimeout(
-      () => onChange([...subTodos, { id: uuid.v4(), title: subTodoTitle }]),
-      1300
+      () =>
+        onChange([
+          ...subTodos,
+          { id: nanoId(), title: subTodoTitle, completedAt: null },
+        ]),
+      1200
     );
   };
 
@@ -39,36 +50,49 @@ const AddSubTodo: React.FC<AddSubTodoProps> = ({ subTodos, onChange }) => {
     onChange(subTodos.filter((subTodo) => subTodo.id !== id));
   };
 
+  const handleSubTodoToggle = (id: string) => (hasCompleted: boolean) => {
+    const updatedSubTodos = subTodos.map((subTodo) => {
+      if (subTodo.id === id) {
+        subTodo.completedAt = hasCompleted ? new Date().toISOString() : null;
+      }
+      return subTodo;
+    });
+    onChange(updatedSubTodos);
+  };
+
   return (
-    <View style={styles.container}>
-      <View style={styles.headerWrapper}>
-        <Text style={styles.placeholder}>
-          break it down into smaller steps...
-        </Text>
-        <ScalableTouchView
-          onPress={showModal}
-          style={styles.plusBg}
-          animatedScale={0.9}
-        >
-          <PlusIcon style={styles.plus} strokeWidth={3} />
-        </ScalableTouchView>
+    <ErrorWrapper error={error}>
+      <View style={styles.container}>
+        <View style={styles.headerWrapper}>
+          <Text style={styles.placeholder}>
+            break it down into smaller steps...
+          </Text>
+          <ScalableTouchView
+            onPress={showModal}
+            style={styles.plusBg}
+            animatedScale={0.9}
+          >
+            <PlusIcon style={styles.plus} strokeWidth={3} />
+          </ScalableTouchView>
+        </View>
+        <View style={styles.subTodos}>
+          {subTodos.length !== 0 &&
+            subTodos.map((subTodo) => (
+              <SubTodoItem
+                key={subTodo.id}
+                subTodo={subTodo}
+                handleSubTodoRemove={handleSubTodoRemove(subTodo.id)}
+                handleSubTodoToggle={handleSubTodoToggle(subTodo.id)}
+              />
+            ))}
+        </View>
+        <AddSubTodoModal
+          visible={isModalVisible}
+          dismiss={closeModal}
+          onSubmit={handleAddSubTodo}
+        />
       </View>
-      <View style={styles.subTodos}>
-        {subTodos.length !== 0 &&
-          subTodos.map((subTodo) => (
-            <SubTodoItem
-              key={subTodo.id}
-              subTodo={subTodo}
-              handleSubTodoRemove={handleSubTodoRemove(subTodo.id)}
-            />
-          ))}
-      </View>
-      <AddSubTodoModal
-        visible={isModalVisible}
-        dismiss={closeModal}
-        onSubmit={handleAddSubTodo}
-      />
-    </View>
+    </ErrorWrapper>
   );
 };
 

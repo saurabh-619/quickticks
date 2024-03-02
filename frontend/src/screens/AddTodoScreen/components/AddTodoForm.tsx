@@ -1,14 +1,14 @@
 import { AppInput, DeadlineInput } from "@components/atoms/form";
-import { Picker } from "@react-native-picker/picker";
 import { getUISize } from "@styles";
-import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
-import { allPriorities } from "@utils";
+import { addTodoValidationSchema } from "@utils/validation";
 import { Formik } from "formik";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
+import { TodoFormUI } from "../types";
 import AddSubTodo from "./AddSubTodo";
 import DescriptionRow from "./DescriptionRow";
 import NotificationRow from "./NotificationRow";
+import PriorityPicker from "./PriorityPicker";
 
 interface AddTodoFormProps {
   onSubmit: any;
@@ -19,11 +19,11 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
     const initialValues = {
       title: "",
       subTodos: [],
-      priority: "",
+      priority: "MEDIUM",
       deadline: null,
       sendNotification: false,
       description: "",
-    };
+    } as TodoFormUI;
 
     return (
       <ScrollView
@@ -35,43 +35,34 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
           innerRef={ref}
           initialValues={initialValues}
           onSubmit={onSubmit}
+          validationSchema={addTodoValidationSchema}
         >
-          {({ handleBlur, handleChange, values, setFieldValue }) => (
+          {({ handleBlur, handleChange, values, setFieldValue, errors }) => (
             <View style={styles.wrapper}>
               <AppInput
                 value={values.title}
                 placeholder="what's your next mission? *"
                 onChange={handleChange("title")}
                 onBlur={handleBlur("title")}
+                error={errors.title}
               />
               <AddSubTodo
                 subTodos={values.subTodos}
-                onChange={(newSubTodos: string[]) =>
+                onChange={(newSubTodos) =>
                   setFieldValue("subTodos", newSubTodos)
                 }
+                error={errors.subTodos as string}
               />
-              <Picker
-                placeholder="adventure level..."
-                selectedValue={values.priority}
+              <PriorityPicker
+                value={values.priority}
+                error={errors.priority}
                 onValueChange={(itemValue) => {
                   setFieldValue("priority", itemValue);
                 }}
-                dropdownIconColor={COLORS.neutral[400]}
-                dropdownIconRippleColor={COLORS.neutral[400]}
-                mode="dropdown"
-                style={styles.picker}
-              >
-                {allPriorities.map((priority) => (
-                  <Picker.Item
-                    key={priority}
-                    label={priority.toLowerCase()}
-                    value={priority}
-                    style={styles.pickerItem}
-                  />
-                ))}
-              </Picker>
+              />
               <DeadlineInput
                 value={values.deadline}
+                error={errors.deadline}
                 onSubmit={(newDeadline: string) =>
                   setFieldValue("deadline", newDeadline)
                 }
@@ -102,15 +93,5 @@ export default AddTodoForm;
 const styles = StyleSheet.create({
   wrapper: {
     gap: getUISize(4),
-  },
-  picker: {
-    color: COLORS.neutral[400],
-    backgroundColor: COLORS.neutral[800],
-  },
-  pickerItem: {
-    color: COLORS.neutral[400],
-    fontSize: FONTSIZES.BODY,
-    fontFamily: FONTFAMILY.MEDIUM,
-    backgroundColor: COLORS.neutral[800],
   },
 });

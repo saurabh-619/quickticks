@@ -1,0 +1,40 @@
+import * as Yup from "yup";
+import { allPriorities } from "./helpers";
+
+export const addTodoValidationSchema = Yup.object().shape({
+  title: Yup.string()
+    .required("title is required")
+    .min(4, "too short!")
+    .max(40, "too long!"),
+  subTodos: Yup.array().test(
+    "subTodos",
+    "Subtodos validation failed",
+    (subTodos, ctx) => {
+      if (!Array.isArray(subTodos)) {
+        return ctx.createError({ message: "subtodos should be an array" });
+      }
+
+      const doesHaveIds = subTodos.every((subTodo) => Boolean(subTodo.id));
+      if (!doesHaveIds) {
+        return ctx.createError({ message: "subtodos should have ids" });
+      }
+
+      const doesHaveTitles = subTodos.every((subTodo) =>
+        Boolean(subTodo.title)
+      );
+      if (!doesHaveTitles) {
+        return ctx.createError({ message: "subtodos should have titles" });
+      }
+      return true;
+    }
+  ),
+  priority: Yup.mixed().oneOf(allPriorities),
+  deadline: Yup.date()
+    .nullable()
+    .min(new Date(), "deadline must be in the future"),
+  sendNotification: Yup.boolean().notRequired().default(false),
+  description: Yup.string()
+    .notRequired()
+    .min(10, "too short!")
+    .max(750, "too long!"),
+});

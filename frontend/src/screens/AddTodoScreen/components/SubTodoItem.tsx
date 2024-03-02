@@ -1,26 +1,31 @@
 import { StyleSheet, Text, View } from "react-native";
-import React from "react";
+import React, { useState } from "react";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import TodoCircleIcon from "@screens/HomeScreen/components/atoms/TodoCircleIcon";
 import { ScalableTouchView } from "@components";
 import { getUISize } from "@styles";
 import MinusIcon from "@assets/images/icons/minus.svg";
-
-export type SubTodoUI = {
-  id: string;
-  title: string;
-};
+import { NotRequiredString } from "@utils";
+import { SubTodoUI } from "../types";
 
 interface SubTodoItemProps {
   subTodo: SubTodoUI;
-  handleSubTodoRemove: any;
+  handleSubTodoRemove: () => void;
+  handleSubTodoToggle: (hasCompleted: boolean) => void;
 }
 
 const SubTodoItem: React.FC<SubTodoItemProps> = ({
   subTodo,
   handleSubTodoRemove,
+  handleSubTodoToggle,
 }) => {
-  const handleTodoCircleClicked = () => {};
+  const [isCompleted, setIsCompleted] = useState(false);
+
+  const handleTodoCircleClicked = () => {
+    const newStatus = !isCompleted;
+    setIsCompleted(newStatus);
+    handleSubTodoToggle(newStatus);
+  };
 
   const getDoneStyle = (mandStyle: any) => {
     return [mandStyle, ...(false ? [styles.doneTodo] : [])];
@@ -36,7 +41,7 @@ const SubTodoItem: React.FC<SubTodoItemProps> = ({
         <TodoCircleIcon
           strokeWidth={2}
           style={getDoneStyle(styles.circleIcon)}
-          isCompleted={false}
+          isCompleted={isCompleted}
         />
         <Text style={styles.title}>{subTodo.title}</Text>
       </ScalableTouchView>

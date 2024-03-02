@@ -2,6 +2,7 @@ export const COLORS = {
   brand: "#8CE587", // primary
   black: "#000000",
   white: "#ffffff",
+  status: { error: "#EF4444", info: "#FEF08A" },
   neutral: {
     default: "#21242A", // 900, bg
     50: "#E9E9EA",

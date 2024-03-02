@@ -4,16 +4,23 @@ import {
 } from "@react-native-community/datetimepicker";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import { NotRequiredString } from "@utils";
 import React, { useState } from "react";
 import { StyleSheet, Text } from "react-native";
 import ScalableTouchView from "../animations/ScalableTouchView";
+import ErrorWrapper from "./ErrorWrapper";
 
 interface DeadlineInputProps {
-  value: string | null;
+  value: NotRequiredString;
   onSubmit: (newDeadline: string) => void;
+  error?: string;
 }
 
-const DeadlineInput: React.FC<DeadlineInputProps> = ({ value, onSubmit }) => {
+const DeadlineInput: React.FC<DeadlineInputProps> = ({
+  value,
+  onSubmit,
+  error,
+}) => {
   const [date, setDate] = useState(value ? new Date(value) : new Date());
 
   const onChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
@@ -33,13 +40,15 @@ const DeadlineInput: React.FC<DeadlineInputProps> = ({ value, onSubmit }) => {
   };
 
   return (
-    <ScalableTouchView style={styles.input} onPress={handleInputPress}>
-      <Text style={styles.text}>
-        {value
-          ? new Date(value).toLocaleTimeString()
-          : "set the task's quest deadline..."}
-      </Text>
-    </ScalableTouchView>
+    <ErrorWrapper error={error}>
+      <ScalableTouchView style={styles.input} onPress={handleInputPress}>
+        <Text style={styles.text}>
+          {value
+            ? new Date(value).toLocaleTimeString()
+            : "set the task's quest deadline..."}
+        </Text>
+      </ScalableTouchView>
+    </ErrorWrapper>
   );
 };
 

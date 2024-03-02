@@ -1,11 +1,14 @@
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";
-import { StyleSheet, TextInput, TextInputProps } from "react-native";
+import { StyleSheet, TextInput, TextInputProps, View } from "react-native";
+import ErrorText from "./ErrorText";
+import ErrorWrapper from "./ErrorWrapper";
 
 interface AppInputProps extends TextInputProps {
   value: string;
   onChange: any;
+  error?: string;
 }
 
 const AppInput: React.FC<AppInputProps> = ({
@@ -13,17 +16,20 @@ const AppInput: React.FC<AppInputProps> = ({
   onChange,
   onBlur,
   style,
+  error,
   ...rest
 }) => {
   return (
-    <TextInput
-      value={value}
-      style={[styles.input, style]}
-      onChangeText={onChange}
-      placeholderTextColor={COLORS.neutral[400]}
-      selectionColor={COLORS.brand}
-      {...rest}
-    />
+    <ErrorWrapper error={error}>
+      <TextInput
+        value={value}
+        style={[styles.input, style]}
+        onChangeText={onChange}
+        placeholderTextColor={COLORS.neutral[400]}
+        selectionColor={COLORS.brand}
+        {...rest}
+      />
+    </ErrorWrapper>
   );
 };
 

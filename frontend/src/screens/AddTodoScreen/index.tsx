@@ -1,9 +1,9 @@
 import { CTAButton, Content, Layout, PageTitle } from "@components";
 import { AddTodoScreenProps } from "@navigation";
+import { getUISize } from "@styles";
 import React, { useRef } from "react";
 import { StyleSheet } from "react-native";
 import { AddTodoForm } from "./components";
-import { getUISize } from "@styles";
 
 const AddTodoScreen: React.FC<AddTodoScreenProps> = () => {
   const formRef = useRef(null);
@@ -14,7 +14,7 @@ const AddTodoScreen: React.FC<AddTodoScreenProps> = () => {
   };
 
   const handleOnSubmit = (values: any) => {
-    console.log({ values });
+    console.log(JSON.stringify(values));
   };
 
   return (

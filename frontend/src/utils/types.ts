@@ -5,3 +5,5 @@ export type ObjectKeys<T> = {
 };
 
 export type CustomStyle = ViewStyle | TextStyle | ImageStyle;
+
+export type NotRequiredString = string | null;
