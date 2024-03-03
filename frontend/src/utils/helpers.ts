@@ -1,6 +1,6 @@
 import { Keyboard } from "react-native";
-import { QuickTickDayData, SubTodo, Todo, TodoPriority } from "./schema";
 import uuid from "react-native-uuid";
+import { QuickTickDayData, SubTodo, Todo, TodoPriority } from "./schema";
 
 export const seedData: QuickTickDayData = {
   startedAt: "2024-02-22T17:45:41.057Z",
@@ -211,6 +211,8 @@ export const nanoId = (len = 8) => {
 export const isDbDataStale = (startedAt?: string) => {
   if (!startedAt) return true;
 
-  const currentDay = new Date().toISOString();
+  startedAt = new Date(startedAt).toLocaleDateString();
+  const currentDay = new Date().toLocaleDateString();
+  console.log(startedAt, currentDay);
   return currentDay.slice(0, 10) !== startedAt.slice(0, 10);
 };

@@ -32,6 +32,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   noTodoText: {
+    width: "90%",
     textAlign: "center",
     fontFamily: FONTFAMILY.REGULAR,
     fontSize: FONTSIZES.CAPTION,

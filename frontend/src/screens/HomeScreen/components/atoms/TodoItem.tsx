@@ -1,4 +1,4 @@
-import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import { COLORS, FONTFAMILY, FONTSIZES, metrics } from "@theme";
 import { Todo } from "@utils/schema";
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -6,6 +6,14 @@ import { StyleSheet, Text, View } from "react-native";
 import { ScalableTouchView } from "@components";
 import { useDayContext } from "@hooks";
 import { getUISize } from "@styles";
+import { getEllipsedText } from "@utils";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import Animated, {
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import SubTodoList from "./SubTodoList";
 import TodoCircleIcon from "./TodoCircleIcon";
 import TodoExpandIcon from "./TodoExpandIcon";
@@ -34,36 +42,79 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
     return [mandStyle, ...(todo.completedAt ? [styles.doneTodo] : [])];
   };
 
+  const isSwiping = useSharedValue(0);
+  const onLeft = useSharedValue(true);
+  const position = useSharedValue(0);
+  const END_POSITION = metrics.screenWidth + 200;
+
+  const panGesture = Gesture.Pan()
+    .onUpdate((e) => {
+      isSwiping.value = withTiming(1, { duration: 200 });
+      if (onLeft.value) {
+        position.value = e.translationX;
+      } else {
+        position.value = END_POSITION + e.translationX;
+      }
+    })
+    .onEnd(() => {
+      if (position.value > metrics.screenWidth / 2) {
+        position.value = withTiming(END_POSITION, { duration: 500 });
+        onLeft.value = false;
+      } else {
+        position.value = withTiming(0, { duration: 400 });
+        onLeft.value = true;
+      }
+      isSwiping.value = withTiming(0, { duration: 200 });
+    });
+
+  const animatedPositionStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: position.value }],
+  }));
+  const animatedColorStyle = useAnimatedStyle(() => ({
+    color: interpolateColor(
+      isSwiping.value,
+      [0, 1],
+      [COLORS.white, COLORS.status.error.default]
+    ),
+  }));
+
   return (
-    <View>
-      <View style={styles.wrapper}>
-        <ScalableTouchView
-          onPress={handleTodoCircleClicked}
-          animatedScale={0.9}
-        >
-          <TodoCircleIcon
-            strokeWidth={2}
-            style={getDoneStyle(styles.circleIcon)}
-            isCompleted={Boolean(todo.completedAt)}
-          />
-        </ScalableTouchView>
-        <ScalableTouchView onPress={handleTodoClicked}>
-          <Text style={getDoneStyle(styles.todoTitle)}>{todo.title}</Text>
-        </ScalableTouchView>
-        {todo.subTodos.length !== 0 && (
-          <TodoExpandIcon
-            isExpanded={isTodoExpanded}
-            handleClick={toggleTodoExpand}
-            strokeWidth={3.5}
-            iconStyle={styles.todoExpandIcon}
-            bgStyle={styles.todoExpandIconBg}
-          />
+    <GestureDetector gesture={panGesture}>
+      <Animated.View style={animatedPositionStyle}>
+        <View style={styles.wrapper}>
+          <Text style={styles.deleteText}>deleting...</Text>
+          <ScalableTouchView
+            onPress={handleTodoCircleClicked}
+            animatedScale={0.9}
+          >
+            <TodoCircleIcon
+              strokeWidth={2}
+              style={getDoneStyle(styles.circleIcon)}
+              isCompleted={Boolean(todo.completedAt)}
+            />
+          </ScalableTouchView>
+          <ScalableTouchView onPress={handleTodoClicked}>
+            <Animated.Text
+              style={[getDoneStyle(styles.todoTitle), animatedColorStyle]}
+            >
+              {getEllipsedText(todo.title)}
+            </Animated.Text>
+          </ScalableTouchView>
+          {todo.subTodos.length !== 0 && (
+            <TodoExpandIcon
+              isExpanded={isTodoExpanded}
+              handleClick={toggleTodoExpand}
+              strokeWidth={3.5}
+              iconStyle={styles.todoExpandIcon}
+              bgStyle={styles.todoExpandIconBg}
+            />
+          )}
+        </View>
+        {isTodoExpanded && (
+          <SubTodoList todo={todo} isTodoExpanded={isTodoExpanded} />
         )}
-      </View>
-      {isTodoExpanded && (
-        <SubTodoList todo={todo} isTodoExpanded={isTodoExpanded} />
-      )}
-    </View>
+      </Animated.View>
+    </GestureDetector>
   );
 };
 
@@ -76,6 +127,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: getUISize(0.5),
   },
+  deleteText: {
+    color: COLORS.status.error.default,
+    position: "absolute",
+    left: -(metrics.screenWidth / 2 - 50),
+  },
   circleIcon: {
     marginRight: getUISize(1.5),
     width: getUISize(2.5),
@@ -85,7 +141,6 @@ const styles = StyleSheet.create({
   todoTitle: {
     fontSize: FONTSIZES.TITLE2,
     fontFamily: FONTFAMILY.MEDIUM,
-    color: COLORS.white,
   },
   doneTodo: {
     textDecorationLine: "line-through",

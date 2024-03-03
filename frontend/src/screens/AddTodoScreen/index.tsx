@@ -1,10 +1,10 @@
 import { CTAButton, Content, Layout, PageTitle } from "@components";
+import { useDayContext } from "@hooks";
 import { AddTodoScreenProps } from "@navigation";
 import { getUISize } from "@styles";
 import React, { useRef } from "react";
 import { StyleSheet } from "react-native";
 import { AddTodoForm } from "./components";
-import { useDayContext } from "@hooks";
 import { TodoFormUI } from "./types";
 
 const AddTodoScreen: React.FC<AddTodoScreenProps> = ({ navigation }) => {
@@ -17,7 +17,6 @@ const AddTodoScreen: React.FC<AddTodoScreenProps> = ({ navigation }) => {
   };
 
   const handleOnSubmit = (values: TodoFormUI) => {
-    console.log("handleOnSubmit");
     navigation.goBack();
     setTimeout(() => {
       addATodo?.(values);

@@ -16,6 +16,6 @@ const styles = StyleSheet.create({
   text: {
     fontSize: FONTSIZES.CAPTION,
     fontFamily: FONTFAMILY.REGULAR,
-    color: COLORS.status.error,
+    color: COLORS.status.error.default,
   },
 });
