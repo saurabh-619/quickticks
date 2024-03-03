@@ -1,11 +1,13 @@
+import { SubTodoUI, TodoFormUI } from "@screens/AddTodoScreen/types";
 import {
   areAllCompleted,
   getDayProgress,
   isAtleastOneUncompleted,
+  nanoId,
   seedData,
 } from "@utils";
-import { QuickTickDayData } from "@utils/schema";
-import React, { useState } from "react";
+import { QuickTickDayData, SubTodo, Todo } from "@utils/schema";
+import React, { useMemo, useState } from "react";
 
 type DayContextType = {
   dayData: QuickTickDayData | null;
@@ -13,6 +15,7 @@ type DayContextType = {
   markATodoUncompleted: ((id: string) => void) | null;
   markASubTodoCompleted: ((id: string, parentId: string) => void) | null;
   markASubTodoUncompleted: ((id: string, parentId: string) => void) | null;
+  addATodo: ((todoData: TodoFormUI) => Promise<void>) | null;
 };
 
 const initialState: DayContextType = {
@@ -21,6 +24,7 @@ const initialState: DayContextType = {
   markATodoUncompleted: null,
   markASubTodoCompleted: null,
   markASubTodoUncompleted: null,
+  addATodo: null,
 };
 
 export const DayContext = React.createContext<DayContextType>(initialState);
@@ -151,17 +155,57 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     });
   };
 
+  const addATodo = async (todoData: TodoFormUI) => {
+    const subTodosData: SubTodo[] = todoData.subTodos.map((subTodo: any) => ({
+      ...subTodo,
+      updatedAt: null,
+      deletedAt: null,
+    }));
+    const currentTimestamp = new Date().toISOString();
+    const completedAt = subTodosData.every((subTodo) =>
+      Boolean(subTodo.completedAt)
+    )
+      ? currentTimestamp
+      : null;
+    const newTodo: Todo = {
+      id: nanoId(),
+      title: todoData.title,
+      priority: todoData.priority,
+      sendNotification: todoData.sendNotification,
+      subTodos: subTodosData,
+      description: todoData.description,
+      emoji: null,
+      deadline: todoData.deadline,
+      createdAt: currentTimestamp,
+      updatedAt: null,
+      deletedAt: null,
+      completedAt,
+    };
+    const updatedTodos = [...dayData.todos, newTodo];
+
+    const progress = getDayProgress(updatedTodos);
+
+    const updateDayData = {
+      ...dayData,
+      progress,
+      todos: updatedTodos,
+    } as QuickTickDayData;
+    setDayData(updateDayData);
+  };
+
+  const contextData = useMemo(
+    () => ({
+      dayData,
+      markATodoCompleted,
+      markATodoUncompleted,
+      markASubTodoCompleted,
+      markASubTodoUncompleted,
+      addATodo,
+    }),
+    [dayData]
+  );
+
   return (
-    <DayContext.Provider
-      value={{
-        dayData,
-        markATodoCompleted,
-        markATodoUncompleted,
-        markASubTodoCompleted,
-        markASubTodoUncompleted,
-      }}
-    >
-      {children}
-    </DayContext.Provider>
+    <DayContext.Provider value={contextData}>{children}</DayContext.Provider>
   );
 };

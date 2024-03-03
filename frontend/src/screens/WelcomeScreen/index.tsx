@@ -3,7 +3,7 @@ import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
-import { WelcomeScreenProps } from "../navigation";
+import { WelcomeScreenProps } from "../../navigation";
 
 const circleImgSource = require("@assets/images/circle.png");
 

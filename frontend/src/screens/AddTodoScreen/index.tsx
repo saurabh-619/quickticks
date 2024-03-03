@@ -4,8 +4,11 @@ import { getUISize } from "@styles";
 import React, { useRef } from "react";
 import { StyleSheet } from "react-native";
 import { AddTodoForm } from "./components";
+import { useDayContext } from "@hooks";
+import { TodoFormUI } from "./types";
 
-const AddTodoScreen: React.FC<AddTodoScreenProps> = () => {
+const AddTodoScreen: React.FC<AddTodoScreenProps> = ({ navigation }) => {
+  const { addATodo } = useDayContext();
   const formRef = useRef(null);
 
   const handleSaveTodo = () => {
@@ -13,8 +16,11 @@ const AddTodoScreen: React.FC<AddTodoScreenProps> = () => {
     formRef.current.handleSubmit();
   };
 
-  const handleOnSubmit = (values: any) => {
-    console.log(JSON.stringify(values));
+  const handleOnSubmit = (values: TodoFormUI) => {
+    navigation.goBack();
+    setTimeout(() => {
+      addATodo?.(values);
+    }, 1000);
   };
 
   return (
