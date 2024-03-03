@@ -20,7 +20,7 @@ const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
 
   return (
     <Layout>
-      <Content>
+      <Content style={styles.content}>
         <PageTitle title={title || "todo description"} style={styles.title} />
         <TextInput
           value={text}
@@ -52,4 +52,5 @@ const styles = StyleSheet.create({
     fontSize: FONTSIZES.BODY,
     borderRadius: 3,
   },
+  content: { marginBottom: getUISize(5) },
 });

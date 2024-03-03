@@ -1,13 +1,14 @@
+import { useAsyncStorage } from "@react-native-async-storage/async-storage";
 import { TodoFormUI } from "@screens/AddTodoScreen/types";
 import {
   areAllCompleted,
   getDayProgress,
   isAtleastOneUncompleted,
   nanoId,
-  seedData,
 } from "@utils";
+import { DB_KEY } from "@utils/constants";
 import { QuickTickDayData, SubTodo, Todo } from "@utils/schema";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 type DayContextType = {
   dayData: QuickTickDayData | null;
@@ -33,126 +34,134 @@ DayContext.displayName = "DayContext";
 export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
   children,
 }) => {
-  const [dayData, setDayData] = useState<QuickTickDayData>(seedData);
+  const { setItem, getItem, removeItem } = useAsyncStorage(DB_KEY);
+  const [dayData, setDayData] = useState<QuickTickDayData | null>(null);
+
+  const getDayDataFromDB = async () => {
+    const dbJson = await getItem();
+    if (!dbJson) return setDayData(null);
+    const dbData = JSON.parse(dbJson) as QuickTickDayData;
+    setDayData(dbData);
+  };
+
+  useEffect(() => {
+    getDayDataFromDB();
+  }, []);
 
   const markATodoCompleted = (id: string) => {
+    if (dayData === null) return;
+
     const newCompletedAt = new Date().toISOString();
-
-    setDayData((prevDayData) => {
-      const todos = prevDayData.todos.map((todo) => {
-        if (todo.id === id) {
-          todo.completedAt = newCompletedAt;
-          todo.subTodos = todo.subTodos.map((subTodo) => ({
-            ...subTodo,
-            completedAt: newCompletedAt,
-          }));
-        }
-        return todo;
-      });
-
-      const progress = getDayProgress(todos);
-      const completedAt = progress === 1 ? newCompletedAt : null;
-
-      return {
-        ...prevDayData,
-        todos,
-        progress,
-        completedAt,
-      };
+    const todos = dayData.todos.map((todo) => {
+      if (todo.id === id) {
+        todo.completedAt = newCompletedAt;
+        todo.subTodos = todo.subTodos.map((subTodo) => ({
+          ...subTodo,
+          completedAt: newCompletedAt,
+        }));
+      }
+      return todo;
     });
+    const progress = getDayProgress(todos);
+    const completedAt = progress === 1 ? newCompletedAt : null;
+
+    const updatedDayData = {
+      ...dayData,
+      todos,
+      progress,
+      completedAt,
+    };
+
+    setDayData(updatedDayData);
   };
 
   const markATodoUncompleted = (id: string) => {
+    if (dayData === null) return;
+
     const newCompletedAt = null;
-
-    setDayData((prevDayData) => {
-      const todos = prevDayData.todos.map((todo) => {
-        if (todo.id === id) {
-          todo.completedAt = newCompletedAt;
-          todo.subTodos = todo.subTodos.map((subTodo) => ({
-            ...subTodo,
-            completedAt: newCompletedAt,
-          }));
-        }
-        return todo;
-      });
-
-      const progress = getDayProgress(todos);
-      const completedAt = newCompletedAt;
-
-      return {
-        ...prevDayData,
-        todos,
-        progress,
-        completedAt,
-      };
+    const todos = dayData.todos.map((todo) => {
+      if (todo.id === id) {
+        todo.completedAt = newCompletedAt;
+        todo.subTodos = todo.subTodos.map((subTodo) => ({
+          ...subTodo,
+          completedAt: newCompletedAt,
+        }));
+      }
+      return todo;
     });
+    const progress = getDayProgress(todos);
+    const completedAt = newCompletedAt;
+
+    const updatedDayData = {
+      ...dayData,
+      todos,
+      progress,
+      completedAt,
+    };
+    setDayData(updatedDayData);
   };
 
   const markASubTodoCompleted = (id: string, parentId: string) => {
+    if (dayData === null) return;
+
     const newCompletedAt = new Date().toISOString();
-
-    setDayData((prevDayData) => {
-      const todos = prevDayData.todos.map((todo) => {
-        if (todo.id === parentId) {
-          todo.subTodos = todo.subTodos.map((subTodo) => {
-            if (subTodo.id === id) {
-              subTodo.completedAt = newCompletedAt;
-            }
-            return subTodo;
-          });
-
-          if (areAllCompleted(todo.subTodos)) {
-            todo.completedAt = newCompletedAt;
+    const todos = dayData.todos.map((todo) => {
+      if (todo.id === parentId) {
+        todo.subTodos = todo.subTodos.map((subTodo) => {
+          if (subTodo.id === id) {
+            subTodo.completedAt = newCompletedAt;
           }
+          return subTodo;
+        });
+
+        if (areAllCompleted(todo.subTodos)) {
+          todo.completedAt = newCompletedAt;
         }
-
-        return todo;
-      });
-
-      const progress = getDayProgress(todos);
-      const completedAt = progress === 1 ? newCompletedAt : null;
-
-      return {
-        ...prevDayData,
-        todos,
-        progress,
-        completedAt,
-      };
+      }
+      return todo;
     });
+    const progress = getDayProgress(todos);
+    const completedAt = progress === 1 ? newCompletedAt : null;
+
+    const updatedDayData = {
+      ...dayData,
+      todos,
+      progress,
+      completedAt,
+    };
+    setDayData(updatedDayData);
   };
 
   const markASubTodoUncompleted = (id: string, parentId: string) => {
+    if (dayData === null) return;
+
     const newCompletedAt = null;
-
-    setDayData((prevDayData) => {
-      const todos = prevDayData.todos.map((todo) => {
-        if (todo.id === parentId) {
-          todo.subTodos = todo.subTodos.map((subTodo) => {
-            if (subTodo.id === id) {
-              subTodo.completedAt = newCompletedAt;
-            }
-            return subTodo;
-          });
-
-          if (isAtleastOneUncompleted(todo.subTodos)) {
-            todo.completedAt = newCompletedAt;
+    const todos = dayData.todos.map((todo) => {
+      if (todo.id === parentId) {
+        todo.subTodos = todo.subTodos.map((subTodo) => {
+          if (subTodo.id === id) {
+            subTodo.completedAt = newCompletedAt;
           }
+          return subTodo;
+        });
+
+        if (isAtleastOneUncompleted(todo.subTodos)) {
+          todo.completedAt = newCompletedAt;
         }
-
-        return todo;
-      });
-
-      const progress = getDayProgress(todos);
-      const completedAt = newCompletedAt;
-
-      return {
-        ...prevDayData,
-        todos,
-        progress,
-        completedAt,
-      };
+      }
+      return todo;
     });
+    const progress = getDayProgress(todos);
+    const completedAt = newCompletedAt;
+
+    const updatedDayData = {
+      ...dayData,
+      todos,
+      progress,
+      completedAt,
+    };
+
+    setDayData(updatedDayData);
   };
 
   const addATodo = async (todoData: TodoFormUI) => {
@@ -181,7 +190,12 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       deletedAt: null,
       completedAt,
     };
-    const updatedTodos = [...dayData.todos, newTodo];
+
+    const updatedTodos = [];
+    if (dayData !== null) {
+      updatedTodos.push(...dayData.todos);
+    }
+    updatedTodos.push(newTodo);
 
     const progress = getDayProgress(updatedTodos);
 
@@ -191,6 +205,8 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       todos: updatedTodos,
     } as QuickTickDayData;
     setDayData(updateDayData);
+
+    setItem(JSON.stringify(updateDayData));
   };
 
   const contextData = useMemo(

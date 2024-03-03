@@ -14,7 +14,7 @@ interface ScalableTouchViewProps {
   delay?: number;
   delayPressOut?: number;
   onPress?: Function;
-  style?: CustomStyle;
+  style?: CustomStyle | CustomStyle[];
   children?: React.ReactNode;
 }
 
@@ -55,7 +55,11 @@ const ScalableTouchView: React.FC<ScalableTouchViewProps> = ({
       onPressOut={handlePressOut}
       delayPressOut={delayPressOut}
     >
-      <Animated.View style={[animatedStyle, style]}>{children}</Animated.View>
+      <Animated.View
+        style={[animatedStyle, ...(Array.isArray(style) ? style : [style])]}
+      >
+        {children}
+      </Animated.View>
     </TouchableWithoutFeedback>
   );
 };

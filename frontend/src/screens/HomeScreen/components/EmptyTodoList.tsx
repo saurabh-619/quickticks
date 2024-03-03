@@ -1,11 +1,15 @@
 import { ScalableTouchView } from "@components";
+import { StackNavigation } from "@navigation";
+import { useNavigation } from "@react-navigation/native";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 const EmptyTodoList = () => {
-  const handleAddNewTodoPress = () => {};
+  const navigation = useNavigation<StackNavigation>();
+  const handleAddNewTodoPress = () =>
+    navigation.navigate("ADD_TODO", { descriptionText: undefined });
 
   return (
     <View style={styles.container}>

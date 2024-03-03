@@ -7,19 +7,17 @@ import { EmptyTodoList, Header, TodoList } from "./components";
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const { dayData } = useDayContext();
 
-  const handleAddTodo = (e: any) => {
-    navigation.push('ADD_TODO')
+  const handleAddTodo = () => {
+    navigation.push("ADD_TODO", { descriptionText: "" });
   };
-
-  if (!dayData) return null;
 
   return (
     <Layout>
       <Content>
         <Header />
-        {dayData.todos.length ? <TodoList /> : <EmptyTodoList />}
+        {dayData?.todos.length ? <TodoList /> : <EmptyTodoList />}
       </Content>
-      {!!dayData.todos.length && (
+      {dayData?.todos.length && (
         <CTAButton text="add a new todo" onClick={handleAddTodo} />
       )}
     </Layout>

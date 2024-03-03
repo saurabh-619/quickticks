@@ -1,22 +1,20 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
 import { PageTitle, Progress } from "@components";
-import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
-import { getUISize } from "@styles";
 import { useDayContext } from "@hooks";
+import { getUISize } from "@styles";
+import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import React from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 const Header = () => {
   const { dayData } = useDayContext();
 
-  if (!dayData) return null;
-
   const getCompletedTasksText = () => {
-    if (dayData.todos.length === 0) return 0;
+    if (!dayData || dayData.todos.length === 0) return 0;
     return Math.floor(dayData.todos.length * dayData.progress);
   };
 
   const getTotalTasksText = () => {
-    return !!dayData.todos.length && `/${dayData.todos.length}`;
+    return dayData?.todos.length ? `/${dayData.todos.length}` : "";
   };
 
   return (
@@ -26,7 +24,7 @@ const Header = () => {
         {getCompletedTasksText()}
         {getTotalTasksText()} TASKS
       </Text>
-      <Progress value={dayData.progress} style={styles.progress} />
+      <Progress value={dayData?.progress} style={styles.progress} />
     </View>
   );
 };

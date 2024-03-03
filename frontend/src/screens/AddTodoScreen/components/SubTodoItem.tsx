@@ -1,11 +1,10 @@
-import { StyleSheet, Text, View } from "react-native";
-import React, { useState } from "react";
-import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
-import TodoCircleIcon from "@screens/HomeScreen/components/atoms/TodoCircleIcon";
-import { ScalableTouchView } from "@components";
-import { getUISize } from "@styles";
 import MinusIcon from "@assets/images/icons/minus.svg";
-import { NotRequiredString } from "@utils";
+import { ScalableTouchView } from "@components";
+import TodoCircleIcon from "@screens/HomeScreen/components/atoms/TodoCircleIcon";
+import { getUISize } from "@styles";
+import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import React, { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { SubTodoUI } from "../types";
 
 interface SubTodoItemProps {
@@ -86,7 +85,7 @@ const styles = StyleSheet.create({
     fontSize: FONTSIZES.BODY,
   },
   minusBg: {
-    paddingHorizontal: getUISize(2),
+    paddingHorizontal: getUISize(2.25),
   },
   minus: {
     color: COLORS.neutral[200],

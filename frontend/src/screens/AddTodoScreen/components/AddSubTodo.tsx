@@ -1,21 +1,14 @@
 import PlusIcon from "@assets/images/icons/plus.svg";
 import { ScalableTouchView } from "@components";
+import ErrorWrapper from "@components/atoms/form/ErrorWrapper";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import { nanoId } from "@utils";
 import React, { useState } from "react";
-import {
-  Keyboard,
-  StyleSheet,
-  Text,
-  TouchableHighlight,
-  View,
-} from "react-native";
-import uuid from "react-native-uuid";
+import { StyleSheet, Text, View } from "react-native";
+import { SubTodoUI } from "../types";
 import AddSubTodoModal from "./AddSubTodoModal";
 import SubTodoItem from "./SubTodoItem";
-import { nanoId } from "@utils";
-import ErrorWrapper from "@components/atoms/form/ErrorWrapper";
-import { SubTodoUI } from "../types";
 
 interface AddSubTodoProps {
   subTodos: SubTodoUI[];
@@ -63,15 +56,15 @@ const AddSubTodo: React.FC<AddSubTodoProps> = ({
   return (
     <ErrorWrapper error={error}>
       <View style={styles.container}>
-        <View style={styles.headerWrapper}>
-          <Text style={styles.placeholder}>
-            break it down into smaller steps...
-          </Text>
+        <View>
           <ScalableTouchView
             onPress={showModal}
-            style={styles.plusBg}
+            style={styles.headerWrapper}
             animatedScale={0.9}
           >
+            <Text style={styles.placeholder}>
+              break it down into smaller steps...
+            </Text>
             <PlusIcon style={styles.plus} strokeWidth={3} />
           </ScalableTouchView>
         </View>
@@ -115,13 +108,11 @@ const styles = StyleSheet.create({
     fontSize: FONTSIZES.BODY,
     color: COLORS.neutral[400],
   },
-  plusBg: {
-    paddingHorizontal: getUISize(2),
-  },
   plus: {
     height: getUISize(2),
     width: getUISize(2),
     color: COLORS.brand,
+    marginRight: getUISize(2),
   },
   subTodos: {
     marginTop: getUISize(3),
