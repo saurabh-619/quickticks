@@ -60,7 +60,7 @@ const AddSubTodo: React.FC<AddSubTodoProps> = ({
           <ScalableTouchView
             onPress={showModal}
             style={styles.headerWrapper}
-            animatedScale={0.9}
+            animatedScale={0.99}
           >
             <Text style={styles.placeholder}>
               break it down into smaller steps...

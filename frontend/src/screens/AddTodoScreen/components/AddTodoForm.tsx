@@ -1,6 +1,6 @@
 import { AppInput, DeadlineInput } from "@components/atoms/form";
 import { getUISize } from "@styles";
-import { addTodoValidationSchema } from "@utils/validation";
+import { addTodoValidationSchema } from "@utils/validations";
 import { Formik } from "formik";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";

@@ -4,6 +4,7 @@ import {
   areAllCompleted,
   getDayProgress,
   isAtleastOneUncompleted,
+  isDbDataStale,
   nanoId,
 } from "@utils";
 import { DB_KEY } from "@utils/constants";
@@ -41,6 +42,12 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     const dbJson = await getItem();
     if (!dbJson) return setDayData(null);
     const dbData = JSON.parse(dbJson) as QuickTickDayData;
+
+    const isDataStale = isDbDataStale(dbData.startedAt);
+    if (isDataStale) {
+      await removeItem();
+      return;
+    }
     setDayData(dbData);
   };
 
@@ -171,11 +178,11 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       deletedAt: null,
     }));
     const currentTimestamp = new Date().toISOString();
-    const completedAt = subTodosData.every((subTodo) =>
-      Boolean(subTodo.completedAt)
-    )
-      ? currentTimestamp
-      : null;
+    const completedAt =
+      subTodosData.length !== 0 &&
+      subTodosData.every((subTodo) => Boolean(subTodo.completedAt))
+        ? currentTimestamp
+        : null;
     const newTodo: Todo = {
       id: nanoId(),
       title: todoData.title,
@@ -198,9 +205,11 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     updatedTodos.push(newTodo);
 
     const progress = getDayProgress(updatedTodos);
+    const startedAt = dayData === null ? currentTimestamp : dayData.startedAt;
 
     const updateDayData = {
       ...dayData,
+      startedAt,
       progress,
       todos: updatedTodos,
     } as QuickTickDayData;

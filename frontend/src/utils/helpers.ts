@@ -203,3 +203,10 @@ export const dismissKeyBoard = () => Keyboard.dismiss();
 export const nanoId = (len = 8) => {
   return (uuid.v4() as string).substring(0, len);
 };
+
+export const isDbDataStale = (startedAt?: string) => {
+  if (!startedAt) return true;
+
+  const currentDay = new Date().toISOString();
+  return currentDay.slice(0, 10) !== startedAt.slice(0, 10);
+};

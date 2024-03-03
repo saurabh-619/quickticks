@@ -4,6 +4,7 @@ import { allPriorities } from "./helpers";
 export const addTodoValidationSchema = Yup.object().shape({
   title: Yup.string()
     .required("title is required")
+    .trim()
     .min(4, "too short!")
     .max(40, "too long!"),
   subTodos: Yup.array().test(
@@ -35,6 +36,7 @@ export const addTodoValidationSchema = Yup.object().shape({
   sendNotification: Yup.boolean().notRequired().default(false),
   description: Yup.string()
     .notRequired()
+    .trim()
     .min(10, "too short!")
     .max(750, "too long!"),
 });

@@ -17,6 +17,7 @@ const AddTodoScreen: React.FC<AddTodoScreenProps> = ({ navigation }) => {
   };
 
   const handleOnSubmit = (values: TodoFormUI) => {
+    console.log("handleOnSubmit");
     navigation.goBack();
     setTimeout(() => {
       addATodo?.(values);
