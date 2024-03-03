@@ -45,6 +45,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
 
     const isDataStale = isDbDataStale(dbData.startedAt);
     if (isDataStale) {
+      setDayData(null);
       await removeItem();
       return;
     }
