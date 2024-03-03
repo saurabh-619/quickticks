@@ -1,4 +1,4 @@
-import { SubTodoUI, TodoFormUI } from "@screens/AddTodoScreen/types";
+import { TodoFormUI } from "@screens/AddTodoScreen/types";
 import {
   areAllCompleted,
   getDayProgress,
@@ -156,7 +156,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
   };
 
   const addATodo = async (todoData: TodoFormUI) => {
-    const subTodosData: SubTodo[] = todoData.subTodos.map((subTodo: any) => ({
+    const subTodosData: SubTodo[] = todoData.subTodos.map((subTodo) => ({
       ...subTodo,
       updatedAt: null,
       deletedAt: null,
