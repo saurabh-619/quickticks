@@ -178,6 +178,10 @@ export const allPriorities: TodoPriority[] = [
   "HIGHEST",
 ];
 
+export const getEllipsedText = (text: string, len = 28) => {
+  return text.length > len ? `${text.substring(0, len)}...` : text;
+};
+
 export const capitalizeFirstLetter = (word: string) => {
   return word.charAt(0).toUpperCase() + word.slice(1);
 };

@@ -5,8 +5,8 @@ export const addTodoValidationSchema = Yup.object().shape({
   title: Yup.string()
     .required("title is required")
     .trim()
-    .min(4, "too short!")
-    .max(40, "too long!"),
+    .min(5, "too short!")
+    .max(60, "too long!"),
   subTodos: Yup.array().test(
     "subTodos",
     "Subtodos validation failed",
@@ -39,4 +39,12 @@ export const addTodoValidationSchema = Yup.object().shape({
     .trim()
     .min(10, "too short!")
     .max(750, "too long!"),
+});
+
+export const addSubTodoValidationSchema = Yup.object().shape({
+  title: Yup.string()
+    .required("subtodo title is required")
+    .trim()
+    .min(5, "too short!")
+    .max(40, "too long!"),
 });

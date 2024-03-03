@@ -6,6 +6,7 @@ import { SubTodo, Todo } from "@utils/schema";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import TodoCircleIcon from "./TodoCircleIcon";
+import { getEllipsedText } from "@utils";
 
 interface SubTodoListProps {
   todo: Todo;
@@ -44,7 +45,7 @@ const SubTodoList: React.FC<SubTodoListProps> = ({ todo, isTodoExpanded }) => {
             isCompleted={Boolean(subTodo.completedAt)}
           />
           <Text style={getSubTodoDoneStyle(subTodo, styles.title)}>
-            {subTodo.title}
+            {getEllipsedText(subTodo.title, 38)}
           </Text>
         </ScalableTouchView>
       ))}

@@ -2,6 +2,8 @@ import { ScalableTouchView } from "@components";
 import { AppInput } from "@components/atoms/form";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES, metrics } from "@theme";
+import { addSubTodoValidationSchema } from "@utils/validations";
+import { Formik } from "formik";
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import ReactNativeModal from "react-native-modal";
@@ -17,18 +19,13 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
   dismiss,
   onSubmit,
 }) => {
-  const [value, setValue] = useState("");
-
-  const handleOnChange = (text: string) => setValue(text);
-
-  const handleDismiss = () => {
+  const handleDismiss = (resetForm?: Function) => () => {
     dismiss();
-    setValue("");
+    resetForm?.();
   };
 
-  const handleAddNewSubTodoPress = () => {
-    value && value.trim().length > 0 && onSubmit(value);
-    setValue("");
+  const initialValues = {
+    title: "",
   };
 
   return (
@@ -38,31 +35,40 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
       isVisible={visible}
       backdropOpacity={0.7}
       onBackdropPress={dismiss}
-      onBackButtonPress={handleDismiss}
+      onBackButtonPress={handleDismiss()}
       avoidKeyboard={true}
       useNativeDriver={true}
       useNativeDriverForBackdrop={true}
     >
       <View style={styles.container}>
-        <View style={styles.modal}>
-          <View>
-            <Text style={styles.title}>subtodo</Text>
-            <AppInput
-              placeholder="new smaller step? *"
-              value={value}
-              onChange={handleOnChange}
-              style={styles.input}
-            />
-          </View>
-          <View style={styles.ctasWrapper}>
-            <ScalableTouchView onPress={handleDismiss}>
-              <Text style={styles.cancelCTA}>cancel</Text>
-            </ScalableTouchView>
-            <ScalableTouchView onPress={handleAddNewSubTodoPress}>
-              <Text style={styles.createNewCTA}>add</Text>
-            </ScalableTouchView>
-          </View>
-        </View>
+        <Formik
+          initialValues={initialValues}
+          onSubmit={(values) => onSubmit(values.title)}
+          validationSchema={addSubTodoValidationSchema}
+        >
+          {({ values, handleChange, resetForm, handleSubmit, errors }) => (
+            <View style={styles.modal}>
+              <View>
+                <Text style={styles.title}>subtodo</Text>
+                <AppInput
+                  placeholder="new smaller step? *"
+                  value={values.title}
+                  onChange={handleChange("title")}
+                  error={errors.title}
+                  style={styles.input}
+                />
+              </View>
+              <View style={styles.ctasWrapper}>
+                <ScalableTouchView onPress={handleDismiss(resetForm)}>
+                  <Text style={styles.cancelCTA}>cancel</Text>
+                </ScalableTouchView>
+                <ScalableTouchView onPress={handleSubmit}>
+                  <Text style={styles.createNewCTA}>add</Text>
+                </ScalableTouchView>
+              </View>
+            </View>
+          )}
+        </Formik>
       </View>
     </ReactNativeModal>
   );
