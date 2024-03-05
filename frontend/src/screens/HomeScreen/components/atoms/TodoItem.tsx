@@ -10,6 +10,7 @@ import { getEllipsedText } from "@utils";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   interpolateColor,
+  runOnJS,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -23,7 +24,8 @@ interface TodoItemProps {
 }
 
 const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
-  const { markATodoCompleted, markATodoUncompleted } = useDayContext();
+  const { markATodoCompleted, markATodoUncompleted, deleteATodo } =
+    useDayContext();
   const [isTodoExpanded, setIsTodoExpanded] = useState(false);
 
   const handleTodoCircleClicked = () => {
@@ -42,6 +44,12 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
     return [mandStyle, ...(todo.completedAt ? [styles.doneTodo] : [])];
   };
 
+  const handleRemoveTodo = () => {
+    setTimeout(() => {
+      deleteATodo?.(todo.id);
+    }, 500);
+  };
+
   const isSwiping = useSharedValue(0);
   const onLeft = useSharedValue(true);
   const position = useSharedValue(0);
@@ -57,11 +65,19 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
       }
     })
     .onEnd(() => {
-      if (position.value > metrics.screenWidth / 2) {
-        position.value = withTiming(END_POSITION, { duration: 500 });
+      if (position.value > metrics.screenWidth / 3.5) {
+        position.value = withTiming(
+          END_POSITION,
+          { duration: 350 },
+          (isFinished) => {
+            if (isFinished && deleteATodo) {
+              runOnJS(handleRemoveTodo)();
+            }
+          }
+        );
         onLeft.value = false;
       } else {
-        position.value = withTiming(0, { duration: 400 });
+        position.value = withTiming(0, { duration: 350 });
         onLeft.value = true;
       }
       isSwiping.value = withTiming(0, { duration: 200 });
@@ -130,7 +146,7 @@ const styles = StyleSheet.create({
   deleteText: {
     color: COLORS.status.error.default,
     position: "absolute",
-    left: -(metrics.screenWidth / 2 - 50),
+    left: -(metrics.screenWidth / 2 - 100),
   },
   circleIcon: {
     marginRight: getUISize(1.5),

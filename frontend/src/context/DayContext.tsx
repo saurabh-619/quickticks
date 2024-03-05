@@ -17,7 +17,8 @@ type DayContextType = {
   markATodoUncompleted: ((id: string) => void) | null;
   markASubTodoCompleted: ((id: string, parentId: string) => void) | null;
   markASubTodoUncompleted: ((id: string, parentId: string) => void) | null;
-  addATodo: ((todoData: TodoFormUI) => Promise<void>) | null;
+  addATodo: ((todoData: TodoFormUI) => void) | null;
+  deleteATodo: ((id: string) => void) | null;
 };
 
 const initialState: DayContextType = {
@@ -27,6 +28,7 @@ const initialState: DayContextType = {
   markASubTodoCompleted: null,
   markASubTodoUncompleted: null,
   addATodo: null,
+  deleteATodo: null,
 };
 
 export const DayContext = React.createContext<DayContextType>(initialState);
@@ -187,7 +189,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     setDayData(updatedDayData);
   };
 
-  const addATodo = async (todoData: TodoFormUI) => {
+  const addATodo = (todoData: TodoFormUI) => {
     const subTodosData: SubTodo[] = todoData.subTodos.map((subTodo) => ({
       ...subTodo,
       updatedAt: null,
@@ -233,6 +235,22 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     setDayData(updatedDayData);
   };
 
+  const deleteATodo = (id: string) => {
+    if (dayData === null) return;
+
+    const todos = dayData.todos.filter((todo) => todo.id !== id);
+    const progress = getDayProgress(todos);
+    const completedAt = progress === 1 ? new Date().toISOString() : null;
+
+    const updatedDayData: QuickTickDayData = {
+      ...dayData,
+      todos,
+      progress,
+      completedAt,
+    };
+    setDayData(updatedDayData);
+  };
+
   const contextData = useMemo(
     () => ({
       dayData,
@@ -241,6 +259,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       markASubTodoCompleted,
       markASubTodoUncompleted,
       addATodo,
+      deleteATodo,
     }),
     [dayData]
   );

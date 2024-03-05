@@ -20,7 +20,7 @@ const AddTodoScreen: React.FC<AddTodoScreenProps> = ({ navigation }) => {
     navigation.goBack();
     setTimeout(() => {
       addATodo?.(values);
-    }, 1000);
+    }, 700);
   };
 
   return (

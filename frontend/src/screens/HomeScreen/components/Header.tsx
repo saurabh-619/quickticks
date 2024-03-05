@@ -2,6 +2,7 @@ import { PageTitle, Progress } from "@components";
 import { useDayContext } from "@hooks";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import { getCurrentDateString, getCurrentDayString } from "@utils";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -19,7 +20,10 @@ const Header = () => {
 
   return (
     <View>
-      <PageTitle title="monday," subtitle="10 feb" />
+      <PageTitle
+        title={`${getCurrentDayString()},`}
+        subtitle={`${getCurrentDateString()}`}
+      />
       <Text style={styles.tasksCount}>
         {getCompletedTasksText()}
         {getTotalTasksText()} TASKS

@@ -1,6 +1,7 @@
 import { Keyboard } from "react-native";
 import uuid from "react-native-uuid";
 import { QuickTickDayData, SubTodo, Todo, TodoPriority } from "./schema";
+import { DAYS } from "./constants";
 
 export const seedData: QuickTickDayData = {
   startedAt: "2024-02-22T17:45:41.057Z",
@@ -187,6 +188,8 @@ export const capitalizeFirstLetter = (word: string) => {
 };
 
 export const getDayProgress = (todos: Todo[]) => {
+  if (todos.length === 0) return 0;
+
   const completedCount = todos.filter((todo) =>
     Boolean(todo.completedAt)
   ).length;
@@ -216,3 +219,10 @@ export const isDbDataStale = (startedAt?: string) => {
   console.log(startedAt, currentDay);
   return currentDay.slice(0, 10) !== startedAt.slice(0, 10);
 };
+
+export const getCurrentDayString = () => DAYS[new Date().getDay()];
+
+export const getCurrentDateString = () =>
+  new Date()
+    .toLocaleDateString("en-US", { day: "2-digit", month: "short" })
+    .toLowerCase();
