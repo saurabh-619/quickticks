@@ -36,31 +36,38 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
   children,
 }) => {
   const { setItem, getItem, removeItem } = useAsyncStorage(DB_KEY);
+  const [isDBLoading, setIsDBLoading] = useState(true);
   const [dayData, setDayData] = useState<QuickTickDayData | null>(null);
+
+  useEffect(() => {
+    if (!isDBLoading) {
+      setItem(JSON.stringify(dayData));
+    }
+  }, [isDBLoading, dayData]);
 
   const getDayDataFromDB = async () => {
     const dbJson = await getItem();
-    if (!dbJson) return setDayData(null);
+    if (!dbJson) {
+      setDayData(null);
+      return setIsDBLoading(false);
+    }
     const dbData = JSON.parse(dbJson) as QuickTickDayData;
 
-    const isDataStale = isDbDataStale(dbData.startedAt);
+    const isDataStale = isDbDataStale(dbData?.startedAt);
     console.log({ isDataStale });
+    let newDayData: QuickTickDayData | null = dbData;
     if (isDataStale) {
-      setDayData(null);
+      newDayData = null;
       await removeItem();
-      return;
     }
-    setDayData(dbData);
+
+    setDayData(newDayData);
+    setIsDBLoading(false);
   };
 
   useEffect(() => {
     getDayDataFromDB();
   }, []);
-
-  const setNewDayData = (updatedDayData: QuickTickDayData) => {
-    setDayData(updatedDayData);
-    setItem(JSON.stringify(updatedDayData));
-  };
 
   const markATodoCompleted = (id: string) => {
     if (dayData === null) return;
@@ -86,7 +93,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       completedAt,
     };
 
-    setNewDayData(updatedDayData);
+    setDayData(updatedDayData);
   };
 
   const markATodoUncompleted = (id: string) => {
@@ -113,7 +120,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       completedAt,
     };
 
-    setNewDayData(updatedDayData);
+    setDayData(updatedDayData);
   };
 
   const markASubTodoCompleted = (id: string, parentId: string) => {
@@ -145,7 +152,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       completedAt,
     };
 
-    setNewDayData(updatedDayData);
+    setDayData(updatedDayData);
   };
 
   const markASubTodoUncompleted = (id: string, parentId: string) => {
@@ -177,7 +184,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       completedAt,
     };
 
-    setNewDayData(updatedDayData);
+    setDayData(updatedDayData);
   };
 
   const addATodo = async (todoData: TodoFormUI) => {
@@ -223,7 +230,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       todos: updatedTodos,
     } as QuickTickDayData;
 
-    setNewDayData(updatedDayData);
+    setDayData(updatedDayData);
   };
 
   const contextData = useMemo(
