@@ -1,9 +1,8 @@
 import ChevronDownIcon from "@assets/images/icons/chevron-down.svg";
 import ChevronUpIcon from "@assets/images/icons/chevron-up.svg";
-import { getUISize } from "@styles";
 import { CustomStyle } from "@utils";
 import React from "react";
-import { StyleSheet, TouchableWithoutFeedback } from "react-native";
+import { TouchableWithoutFeedback } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,

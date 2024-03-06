@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import {
   AddTodoScreen,
   DescriptionScreen,
+  DetailsScreen,
   HomeScreen,
   WelcomeScreen,
 } from "@screens";
@@ -37,6 +38,7 @@ const RootNavigation = () => {
               name="DESCRIPTION"
               component={DescriptionScreen}
             />
+            <RootStack.Screen name="DETAILS_SCREEN" component={DetailsScreen} />
           </RootStack.Navigator>
         </NavigationContainer>
       </SafeAreaView>

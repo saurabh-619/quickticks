@@ -18,12 +18,15 @@ import Animated, {
 import SubTodoList from "./SubTodoList";
 import TodoCircleIcon from "./TodoCircleIcon";
 import TodoExpandIcon from "./TodoExpandIcon";
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigation } from "@navigation";
 
 interface TodoItemProps {
   todo: Todo;
 }
 
 const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
+  const navigation = useNavigation<StackNavigation>();
   const { markATodoCompleted, markATodoUncompleted, deleteATodo } =
     useDayContext();
   const [isTodoExpanded, setIsTodoExpanded] = useState(false);
@@ -36,7 +39,9 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
     }
   };
 
-  const handleTodoClicked = () => {};
+  const handleTodoClicked = () => {
+    navigation.navigate("DETAILS_SCREEN", { todo });
+  };
 
   const toggleTodoExpand = () => setIsTodoExpanded((p) => !p);
 

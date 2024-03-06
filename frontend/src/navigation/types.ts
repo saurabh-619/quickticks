@@ -1,5 +1,6 @@
 import { NavigationProp } from "@react-navigation/native";
 import { StackScreenProps } from "@react-navigation/stack";
+import { Todo } from "@utils/schema";
 
 export type RootStackParamList = {
   WELCOME: undefined;
@@ -9,6 +10,7 @@ export type RootStackParamList = {
     value: string;
     title: string;
   };
+  DETAILS_SCREEN: { todo: Todo };
 };
 
 export type StackNavigation = NavigationProp<RootStackParamList>;
@@ -19,11 +21,18 @@ export type WelcomeScreenProps = StackScreenProps<
 >;
 
 export type HomeScreenProps = StackScreenProps<RootStackParamList, "HOME">;
+
 export type AddTodoScreenProps = StackScreenProps<
   RootStackParamList,
   "ADD_TODO"
 >;
+
 export type DescriptionScreenProps = StackScreenProps<
   RootStackParamList,
   "DESCRIPTION"
+>;
+
+export type DetailsScreenProps = StackScreenProps<
+  RootStackParamList,
+  "DETAILS_SCREEN"
 >;

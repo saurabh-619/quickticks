@@ -1,4 +1,5 @@
 export { default as PageTitle } from "./PageTitle";
 export { default as Progress } from "./Progress";
+export { default as IconButton } from "./IconButton";
 export { default as FadeView } from "./animations/FadeView";
 export { default as ScalableTouchView } from "./animations/ScalableTouchView";
