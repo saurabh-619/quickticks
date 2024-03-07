@@ -30,6 +30,7 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
         keyboardShouldPersistTaps="always"
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
+        style={styles.bottomMargin}
       >
         <Formik
           innerRef={ref}
@@ -76,6 +77,7 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
               <DescriptionRow
                 title={values.title}
                 value={values.description}
+                error={errors.description}
                 onChange={(value: string) =>
                   setFieldValue("description", value)
                 }
@@ -83,6 +85,7 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
             </View>
           )}
         </Formik>
+        <View style={styles.bottomMargin} />
       </ScrollView>
     );
   }
@@ -93,5 +96,8 @@ export default AddTodoForm;
 const styles = StyleSheet.create({
   wrapper: {
     gap: getUISize(4),
+  },
+  bottomMargin: {
+    marginBottom: getUISize(2),
   },
 });

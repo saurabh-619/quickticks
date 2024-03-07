@@ -6,14 +6,19 @@ import { SubTodo, Todo } from "@utils/schema";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import TodoCircleIcon from "./TodoCircleIcon";
-import { getEllipsedText } from "@utils";
+import { CustomStyle, getEllipsedText } from "@utils";
 
 interface SubTodoListProps {
   todo: Todo;
-  isTodoExpanded: boolean;
+  style?: CustomStyle;
+  isReadOnly?: boolean;
 }
 
-const SubTodoList: React.FC<SubTodoListProps> = ({ todo, isTodoExpanded }) => {
+const SubTodoList: React.FC<SubTodoListProps> = ({
+  todo,
+  style,
+  isReadOnly = false,
+}) => {
   const { markASubTodoCompleted, markASubTodoUncompleted } = useDayContext();
 
   const handleSubTodoCircleClicked = (subTodo: SubTodo) => () => {
@@ -25,16 +30,15 @@ const SubTodoList: React.FC<SubTodoListProps> = ({ todo, isTodoExpanded }) => {
   };
 
   const getSubTodoDoneStyle = (subTodo: SubTodo, mandStyle: any) => {
-    return [
-      mandStyle,
-      ...(Boolean(subTodo.completedAt) ? [styles.doneTodo] : []),
-    ];
+    return [mandStyle, ...(subTodo.completedAt ? [styles.doneTodo] : [])];
   };
 
+  const WrapperComponent = isReadOnly ? View : ScalableTouchView;
+
   return (
-    <View style={styles.wrapper}>
-      {todo.subTodos.map((subTodo, idx) => (
-        <ScalableTouchView
+    <View style={[styles.wrapper, style]}>
+      {todo.subTodos.map((subTodo) => (
+        <WrapperComponent
           key={subTodo.id}
           onPress={handleSubTodoCircleClicked(subTodo)}
           style={styles.row}
@@ -47,7 +51,7 @@ const SubTodoList: React.FC<SubTodoListProps> = ({ todo, isTodoExpanded }) => {
           <Text style={getSubTodoDoneStyle(subTodo, styles.title)}>
             {getEllipsedText(subTodo.title, 38)}
           </Text>
-        </ScalableTouchView>
+        </WrapperComponent>
       ))}
     </View>
   );
@@ -57,7 +61,6 @@ export default SubTodoList;
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginLeft: getUISize(4),
     marginTop: getUISize(1.5),
     gap: getUISize(1.5),
   },

@@ -4,6 +4,7 @@ import { TodoListSectionItem, TodoPriority } from "@utils/schema";
 import React, { useCallback, useMemo } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
 import TodoListSection from "./atoms/TodoListSection";
+import { getUISize } from "@styles";
 
 const TodoList = () => {
   const { dayData } = useDayContext();
@@ -46,5 +47,6 @@ export default TodoList;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    marginBottom: getUISize(2)
   },
 });

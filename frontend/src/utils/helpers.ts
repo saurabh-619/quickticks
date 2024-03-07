@@ -58,7 +58,7 @@ export const seedData: QuickTickDayData = {
         //   deletedAt: null,
         // },
       ],
-      description: null,
+      description: "",
       emoji: null,
       deadline: "2024-02-08T21:00:00Z",
       createdAt: "2024-02-08T10:00:00Z",
@@ -94,7 +94,7 @@ export const seedData: QuickTickDayData = {
           deletedAt: null,
         },
       ],
-      description: null,
+      description: "",
       emoji: null,
       deadline: null,
       createdAt: "2024-02-08T07:00:00Z",
@@ -160,7 +160,7 @@ export const seedData: QuickTickDayData = {
           deletedAt: null,
         },
       ],
-      description: null,
+      description: "",
       emoji: "🕺🏽",
       deadline: null,
       createdAt: "2024-02-09T10:00:00Z",
@@ -215,9 +215,10 @@ export const isDbDataStale = (startedAt?: string) => {
   if (!startedAt) return true;
 
   startedAt = new Date(startedAt).toLocaleDateString();
-  const currentDay = new Date().toLocaleDateString();
-  console.log(startedAt, currentDay);
-  return currentDay.slice(0, 10) !== startedAt.slice(0, 10);
+  const currentDate = new Date().toLocaleDateString();
+  console.log(startedAt, currentDate);
+  // return currentDate.slice(0, 10) !== startedAt.slice(0, 10);
+  return false;
 };
 
 export const getCurrentDayString = () => DAYS[new Date().getDay()];
@@ -226,3 +227,24 @@ export const getCurrentDateString = () =>
   new Date()
     .toLocaleDateString("en-US", { day: "2-digit", month: "short" })
     .toLowerCase();
+
+export const getTimeString = (isoTime: string) =>
+  new Date(isoTime).toLocaleTimeString("en-US", {
+    minute: "2-digit",
+    hour: "2-digit",
+  });
+
+export const getRemainingTimeFromCurrent = (targetIso: string) => {
+  const targetTime = new Date(targetIso) as unknown as number;
+  const differenceMinutes = ((targetTime - Date.now()) / 1000) * 60;
+
+  const hours = Math.floor(differenceMinutes / 60);
+  const minutes = differenceMinutes % 60;
+
+  const isTimeOver = hours < 0;
+  return { isTimeOver, text: isTimeOver ? `0h 0m` : `${hours}h ${minutes}m` };
+};
+
+export const getNotificationString = (sendNotification: boolean) => {
+  return `turned ${sendNotification ? "on" : "off"}`;
+};

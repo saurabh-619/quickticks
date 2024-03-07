@@ -16,7 +16,7 @@ export type Todo = {
   priority: TodoPriority;
   sendNotification: boolean;
   subTodos: SubTodo[];
-  description: NotRequiredString;
+  description: string;
   emoji: NotRequiredString;
   deadline: NotRequiredString;
   createdAt: string;

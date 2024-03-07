@@ -132,7 +132,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
           )}
         </View>
         {isTodoExpanded && (
-          <SubTodoList todo={todo} isTodoExpanded={isTodoExpanded} />
+          <SubTodoList todo={todo} style={styles.subTodoListWrapper} />
         )}
       </Animated.View>
     </GestureDetector>
@@ -178,4 +178,5 @@ const styles = StyleSheet.create({
     height: getUISize(2),
     color: COLORS.neutral[600],
   },
+  subTodoListWrapper: { marginLeft: getUISize(4) },
 });

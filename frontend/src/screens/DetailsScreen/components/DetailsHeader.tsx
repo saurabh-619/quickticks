@@ -38,6 +38,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    marginBottom: getUISize(3.5),
   },
   icon: {
     height: getUISize(2.5),
