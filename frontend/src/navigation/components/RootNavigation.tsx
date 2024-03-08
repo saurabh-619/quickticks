@@ -6,6 +6,7 @@ import {
   AddTodoScreen,
   DescriptionScreen,
   DetailsScreen,
+  EditTodoScreen,
   HomeScreen,
   WelcomeScreen,
 } from "@screens";
@@ -38,7 +39,8 @@ const RootNavigation = () => {
               name="DESCRIPTION"
               component={DescriptionScreen}
             />
-            <RootStack.Screen name="DETAILS_SCREEN" component={DetailsScreen} />
+            <RootStack.Screen name="DETAILS" component={DetailsScreen} />
+            <RootStack.Screen name="EDIT_TODO" component={EditTodoScreen} />
           </RootStack.Navigator>
         </NavigationContainer>
       </SafeAreaView>

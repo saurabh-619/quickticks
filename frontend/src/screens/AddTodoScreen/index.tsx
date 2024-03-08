@@ -27,7 +27,11 @@ const AddTodoScreen: React.FC<AddTodoScreenProps> = ({ navigation }) => {
     <Layout>
       <Content>
         <PageTitle title="add a todo" style={styles.title} />
-        <AddTodoForm ref={formRef} onSubmit={handleOnSubmit} />
+        <AddTodoForm
+          ref={formRef}
+          onSubmit={handleOnSubmit}
+          formType="ADD_TODO"
+        />
       </Content>
       <CTAButton onClick={handleSaveTodo} text="add" />
     </Layout>

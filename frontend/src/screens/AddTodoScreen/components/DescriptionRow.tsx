@@ -1,31 +1,25 @@
 import PaperIcon from "@assets/images/icons/paper.svg";
 import { ScalableTouchView } from "@components";
 import ErrorWrapper from "@components/atoms/form/ErrorWrapper";
-import { RootStackParamList, StackNavigation } from "@navigation";
-import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
+import { MutateTodoScreen, RootStackParamList } from "@navigation";
+import { RouteProp, useRoute } from "@react-navigation/native";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React, { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 interface DescriptionRowProps {
-  title: string;
-  value: string;
   error?: string;
   onChange: (value: string) => void;
+  handleAddDescriptionPress: () => void;
 }
 
 const DescriptionRow: React.FC<DescriptionRowProps> = ({
-  title,
-  value,
   error,
   onChange,
+  handleAddDescriptionPress,
 }) => {
-  const navigation = useNavigation<StackNavigation>();
-  const route = useRoute<RouteProp<RootStackParamList, "ADD_TODO">>();
-
-  const handleAddDescriptionPress = () =>
-    navigation.navigate("DESCRIPTION", { value, title });
+  const route = useRoute<RouteProp<RootStackParamList, MutateTodoScreen>>();
 
   useEffect(() => {
     if (route?.params?.descriptionText)

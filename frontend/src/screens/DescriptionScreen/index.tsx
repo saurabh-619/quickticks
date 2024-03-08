@@ -9,13 +9,19 @@ import { TextInput } from "react-native-gesture-handler";
 const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
   navigation,
   route: {
-    params: { title, value },
+    params: { title, value, todo, callBackScreen },
   },
 }) => {
   const [text, setText] = useState(value);
 
   const handleOnSave = () => {
-    navigation.navigate("ADD_TODO", { descriptionText: text });
+    if (callBackScreen === "ADD_TODO") {
+      navigation.navigate("ADD_TODO", { descriptionText: text });
+    } else if (callBackScreen === "EDIT_TODO") {
+      todo && navigation.navigate("EDIT_TODO", { descriptionText: text, todo });
+    } else {
+      console.error("invalid screen");
+    }
   };
 
   return (

@@ -9,20 +9,27 @@ import AddSubTodo from "./AddSubTodo";
 import DescriptionRow from "./DescriptionRow";
 import NotificationRow from "./NotificationRow";
 import PriorityPicker from "./PriorityPicker";
+import { Todo } from "@utils/schema";
+import { useNavigation } from "@react-navigation/native";
+import { MutateTodoScreen, StackNavigation } from "@navigation";
 
 interface AddTodoFormProps {
+  todo?: Todo;
+  formType: MutateTodoScreen;
   onSubmit: any;
 }
 
 const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
-  ({ onSubmit }, ref) => {
+  ({ todo, onSubmit, formType }, ref) => {
+    const navigation = useNavigation<StackNavigation>();
+
     const initialValues = {
-      title: "",
-      subTodos: [],
-      priority: "MEDIUM",
-      deadline: null,
-      sendNotification: false,
-      description: "",
+      title: todo?.title ?? "",
+      subTodos: todo?.subTodos ?? [],
+      priority: todo?.priority ?? "MEDIUM",
+      deadline: todo?.deadline ?? null,
+      sendNotification: todo?.sendNotification ?? false,
+      description: todo?.description ?? "",
     } as TodoFormUI;
 
     return (
@@ -75,9 +82,15 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
                 }
               />
               <DescriptionRow
-                title={values.title}
-                value={values.description}
                 error={errors.description}
+                handleAddDescriptionPress={() =>
+                  navigation.navigate("DESCRIPTION", {
+                    title: values.title,
+                    value: values.description,
+                    todo,
+                    callBackScreen: formType,
+                  })
+                }
                 onChange={(value: string) =>
                   setFieldValue("description", value)
                 }

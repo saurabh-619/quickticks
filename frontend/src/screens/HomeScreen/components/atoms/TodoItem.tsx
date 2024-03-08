@@ -40,7 +40,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
   };
 
   const handleTodoClicked = () => {
-    navigation.navigate("DETAILS_SCREEN", { todo });
+    navigation.navigate("DETAILS", { todo });
   };
 
   const toggleTodoExpand = () => setIsTodoExpanded((p) => !p);

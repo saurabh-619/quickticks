@@ -33,7 +33,7 @@ const DetailsScreen: React.FC<DetailsScreenProps> = ({
   const getCTAText = () => `mark as ${todo.completedAt ? "un" : ""}completed`;
 
   return (
-    <BottomSheetMenu ref={bottomSheetModalRef}>
+    <BottomSheetMenu ref={bottomSheetModalRef} todo={todo}>
       <Layout>
         <Content>
           <DetailsHeader handleClose={handleClose} openMenu={openMenu} />

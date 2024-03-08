@@ -235,11 +235,11 @@ export const getTimeString = (isoTime: string) =>
   });
 
 export const getRemainingTimeFromCurrent = (targetIso: string) => {
-  const targetTime = new Date(targetIso) as unknown as number;
-  const differenceMinutes = ((targetTime - Date.now()) / 1000) * 60;
+  const targetTime = +new Date(targetIso);
+  const differenceMinutes = (targetTime - Date.now()) / 1000 / 60;
 
   const hours = Math.floor(differenceMinutes / 60);
-  const minutes = differenceMinutes % 60;
+  const minutes = Math.floor(differenceMinutes % 60);
 
   const isTimeOver = hours < 0;
   return { isTimeOver, text: isTimeOver ? `0h 0m` : `${hours}h ${minutes}m` };
