@@ -7,17 +7,20 @@ import { Formik } from "formik";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import ReactNativeModal from "react-native-modal";
+import { SubTodoUI } from "../types";
 
 interface AddSubTodoModalProps {
   visible: boolean;
   dismiss: any;
-  onSubmit: (subTodoTitle: string) => void;
+  oldData?: SubTodoUI;
+  onSubmit: (subTodoTitle: string, id?: string) => void;
 }
 
 const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
   visible,
   dismiss,
   onSubmit,
+  oldData,
 }) => {
   const handleDismiss = (resetForm?: Function) => () => {
     dismiss();
@@ -25,7 +28,7 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
   };
 
   const initialValues = {
-    title: "",
+    title: oldData?.title ?? "",
   };
 
   return (
@@ -43,7 +46,7 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
       <View style={styles.container}>
         <Formik
           initialValues={initialValues}
-          onSubmit={(values) => onSubmit(values.title)}
+          onSubmit={(values) => onSubmit(values.title, oldData?.id)}
           validationSchema={addSubTodoValidationSchema}
         >
           {({ values, handleChange, resetForm, handleSubmit, errors }) => (

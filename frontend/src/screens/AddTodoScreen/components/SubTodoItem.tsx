@@ -11,19 +11,30 @@ interface SubTodoItemProps {
   subTodo: SubTodoUI;
   handleSubTodoRemove: () => void;
   handleSubTodoToggle: (hasCompleted: boolean) => void;
+  showModal: (id?: string) => void;
 }
 
 const SubTodoItem: React.FC<SubTodoItemProps> = ({
   subTodo,
   handleSubTodoRemove,
   handleSubTodoToggle,
+  showModal,
 }) => {
-  const [isCompleted, setIsCompleted] = useState(false);
+  const [isCompleted, setIsCompleted] = useState(Boolean(subTodo.completedAt));
 
-  const handleTodoCircleClicked = () => {
+  const handleSubTodoCircleClicked = () => {
     const newStatus = !isCompleted;
     setIsCompleted(newStatus);
     handleSubTodoToggle(newStatus);
+  };
+
+  const handleSubTodoClicked = () => {
+    // check if edit screen
+    if (subTodo.id) {
+      showModal(subTodo.id);
+    } else {
+      handleSubTodoCircleClicked;
+    }
   };
 
   const getDoneStyle = (mandStyle: any) => {
@@ -32,18 +43,21 @@ const SubTodoItem: React.FC<SubTodoItemProps> = ({
 
   return (
     <View style={styles.subTodo}>
-      <ScalableTouchView
-        onPress={handleTodoCircleClicked}
-        animatedScale={0.97}
-        style={styles.left}
-      >
-        <TodoCircleIcon
-          strokeWidth={2}
-          style={getDoneStyle(styles.circleIcon)}
-          isCompleted={isCompleted}
-        />
-        <Text style={styles.title}>{subTodo.title}</Text>
-      </ScalableTouchView>
+      <View style={styles.left}>
+        <ScalableTouchView
+          onPress={handleSubTodoCircleClicked}
+          animatedScale={0.97}
+        >
+          <TodoCircleIcon
+            strokeWidth={2}
+            style={getDoneStyle(styles.circleIcon)}
+            isCompleted={isCompleted}
+          />
+        </ScalableTouchView>
+        <ScalableTouchView onPress={handleSubTodoClicked} animatedScale={0.97}>
+          <Text style={styles.title}>{subTodo.title}</Text>
+        </ScalableTouchView>
+      </View>
       <ScalableTouchView
         style={styles.minusBg}
         animatedScale={0.9}

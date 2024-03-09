@@ -21,22 +21,36 @@ const AddSubTodo: React.FC<AddSubTodoProps> = ({
   onChange,
   error,
 }) => {
+  const [oldSubtodoId, setOldSubtodoId] = useState<string>();
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   const closeModal = () => setTimeout(() => setIsModalVisible(false), 300);
 
-  const showModal = () => setIsModalVisible(true);
+  const showModal = (id?: string) => {
+    setOldSubtodoId(id);
+    setIsModalVisible(true);
+  };
 
-  const handleAddSubTodo = (subTodoTitle: string) => {
+  const handleAddSubTodo = (subTodoTitle: string, id?: string) => {
     closeModal();
-    setTimeout(
-      () =>
-        onChange([
-          ...subTodos,
-          { id: nanoId(), title: subTodoTitle, completedAt: null },
-        ]),
-      1200
-    );
+
+    let isEditOperation = false;
+    const newSubTodos = subTodos.map((st) => {
+      if (st.id === id) {
+        // existing subtodo -> update the title
+        isEditOperation = true;
+        st.title = subTodoTitle;
+      }
+      return st;
+    });
+    if (!isEditOperation) {
+      newSubTodos.push({
+        id: nanoId(),
+        title: subTodoTitle,
+        completedAt: null,
+      });
+    }
+    setTimeout(() => onChange(newSubTodos), 1200);
   };
 
   const handleSubTodoRemove = (id: string) => () => {
@@ -76,6 +90,7 @@ const AddSubTodo: React.FC<AddSubTodoProps> = ({
                 subTodo={subTodo}
                 handleSubTodoRemove={handleSubTodoRemove(subTodo.id)}
                 handleSubTodoToggle={handleSubTodoToggle(subTodo.id)}
+                showModal={showModal}
               />
             ))}
         </View>
@@ -83,6 +98,7 @@ const AddSubTodo: React.FC<AddSubTodoProps> = ({
           visible={isModalVisible}
           dismiss={closeModal}
           onSubmit={handleAddSubTodo}
+          oldData={subTodos.find((st) => st.id === oldSubtodoId)}
         />
       </View>
     </ErrorWrapper>
