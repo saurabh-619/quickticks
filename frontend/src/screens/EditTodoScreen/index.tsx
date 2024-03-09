@@ -13,7 +13,7 @@ const EditTodoScreen: React.FC<EditTodoScreenProps> = ({
     params: { todo },
   },
 }) => {
-  const { addATodo } = useDayContext();
+  const { editATodo } = useDayContext();
   const formRef = useRef(null);
 
   const handleSaveTodo = () => {
@@ -23,10 +23,9 @@ const EditTodoScreen: React.FC<EditTodoScreenProps> = ({
 
   const handleOnSubmit = (values: TodoFormUI) => {
     navigation.goBack();
-    console.log(JSON.stringify(values));
-    // setTimeout(() => {
-    //   addATodo?.(values);
-    // }, 700);
+    setTimeout(() => {
+      editATodo?.(todo.id, values);
+    }, 700);
   };
 
   return (

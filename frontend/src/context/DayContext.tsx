@@ -18,6 +18,7 @@ type DayContextType = {
   markASubTodoCompleted: ((id: string, parentId: string) => void) | null;
   markASubTodoUncompleted: ((id: string, parentId: string) => void) | null;
   addATodo: ((todoData: TodoFormUI) => void) | null;
+  editATodo: ((todoId: string, todoData: TodoFormUI) => void) | null;
   deleteATodo: ((id: string) => void) | null;
 };
 
@@ -28,6 +29,7 @@ const initialState: DayContextType = {
   markASubTodoCompleted: null,
   markASubTodoUncompleted: null,
   addATodo: null,
+  editATodo: null,
   deleteATodo: null,
 };
 
@@ -196,7 +198,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       deletedAt: null,
     }));
     const currentTimestamp = new Date().toISOString();
-    const completedAt =
+    const todoCompletedAt =
       subTodosData.length !== 0 &&
       subTodosData.every((subTodo) => Boolean(subTodo.completedAt))
         ? currentTimestamp
@@ -213,7 +215,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       createdAt: currentTimestamp,
       updatedAt: null,
       deletedAt: null,
-      completedAt,
+      completedAt: todoCompletedAt,
     };
 
     const updatedTodos = [];
@@ -224,14 +226,73 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
 
     const progress = getDayProgress(updatedTodos);
     const startedAt = dayData === null ? currentTimestamp : dayData.startedAt;
+    const completedAt = progress === 1 ? currentTimestamp : null;
 
     const updatedDayData = {
       ...dayData,
       startedAt,
       progress,
+      completedAt,
       todos: updatedTodos,
     } as QuickTickDayData;
 
+    setDayData(updatedDayData);
+  };
+
+  const editATodo = (todoId: string, todoData: TodoFormUI) => {
+    if (!dayData) return;
+
+    // return if todo doesn't exist
+    const existingTodo = dayData.todos.find((t) => t.id === todoId);
+    if (!existingTodo) return;
+
+    const currentTimestamp = new Date().toISOString();
+
+    // update updatedAt if any subtodo already exists
+    const updatedSubTodos: SubTodo[] = todoData.subTodos.map((subTodo) => {
+      const oldSubTodo = existingTodo?.subTodos.find(
+        (oldSubTodo) => oldSubTodo.id === subTodo.id
+      );
+      return {
+        ...subTodo,
+        updatedAt: oldSubTodo ? currentTimestamp : null,
+        deletedAt: null,
+      } as SubTodo;
+    });
+
+    const updatedTodoCompletedAt =
+      updatedSubTodos.length !== 0 &&
+      updatedSubTodos.every((subTodo) => Boolean(subTodo.completedAt))
+        ? currentTimestamp
+        : null;
+
+    const updatedTodo: Todo = {
+      ...existingTodo,
+      ...todoData,
+      subTodos: updatedSubTodos,
+      completedAt: updatedTodoCompletedAt,
+      updatedAt: currentTimestamp,
+      id: todoId,
+    };
+
+    const updatedTodos = [];
+    const todos = dayData.todos.map((todo) => {
+      if (todo.id === todoId) {
+        return updatedTodo;
+      }
+      return todo;
+    });
+    updatedTodos.push(...todos);
+
+    const progress = getDayProgress(updatedTodos);
+    const completedAt = progress === 1 ? currentTimestamp : null;
+
+    const updatedDayData = {
+      ...dayData,
+      todos: updatedTodos,
+      completedAt,
+      progress,
+    } as QuickTickDayData;
     setDayData(updatedDayData);
   };
 
@@ -259,6 +320,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       markASubTodoCompleted,
       markASubTodoUncompleted,
       addATodo,
+      editATodo,
       deleteATodo,
     }),
     [dayData]
