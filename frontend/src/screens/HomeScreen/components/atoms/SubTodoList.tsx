@@ -1,12 +1,11 @@
-import { ScalableTouchView } from "@components";
+import { ScalableTouchView, TodoCircleIcon } from "@components";
 import { useDayContext } from "@hooks";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import { CustomStyle, getEllipsedText } from "@utils";
 import { SubTodo, Todo } from "@utils/schema";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import TodoCircleIcon from "./TodoCircleIcon";
-import { CustomStyle, getEllipsedText } from "@utils";
 
 interface SubTodoListProps {
   todo: Todo;

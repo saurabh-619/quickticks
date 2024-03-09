@@ -3,8 +3,10 @@ import { Todo } from "@utils/schema";
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-import { ScalableTouchView } from "@components";
+import { ScalableTouchView, TodoCircleIcon } from "@components";
 import { useDayContext } from "@hooks";
+import { StackNavigation } from "@navigation";
+import { useNavigation } from "@react-navigation/native";
 import { getUISize } from "@styles";
 import { getEllipsedText } from "@utils";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
@@ -16,10 +18,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import SubTodoList from "./SubTodoList";
-import TodoCircleIcon from "./TodoCircleIcon";
 import TodoExpandIcon from "./TodoExpandIcon";
-import { useNavigation } from "@react-navigation/native";
-import { StackNavigation } from "@navigation";
 
 interface TodoItemProps {
   todo: Todo;

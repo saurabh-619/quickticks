@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
-import ErrorWrapper from "@components/atoms/form/ErrorWrapper";
+import { ErrorWrapper } from "@components/atoms/form";
 import { Picker } from "@react-native-picker/picker";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import { allPriorities } from "@utils";
+import React from "react";
+import { StyleSheet } from "react-native";
 
 interface PriorityPickerProps {
   value?: string;

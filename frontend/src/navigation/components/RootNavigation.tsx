@@ -1,7 +1,7 @@
+import { DayProvider } from "@context";
+import { useAppFonts } from "@hooks";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import { StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import {
   AddTodoScreen,
   DescriptionScreen,
@@ -10,10 +10,10 @@ import {
   HomeScreen,
   WelcomeScreen,
 } from "@screens";
+import { StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { navigationContainerTheme, rootScreenOptions } from "../constants";
 import { RootStackParamList } from "../types";
-import { useAppFonts } from "@hooks";
-import { DayProvider } from "@context";
 
 const RootStack = createStackNavigator<RootStackParamList>();
 

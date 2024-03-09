@@ -1,8 +1,8 @@
-import { StyleSheet, View } from "react-native";
-import React from "react";
-import { COLORS, metrics } from "@theme";
 import { getUISize } from "@styles";
-import ScalableTouchView from "./animations/ScalableTouchView";
+import { COLORS, metrics } from "@theme";
+import React from "react";
+import { StyleSheet } from "react-native";
+import { ScalableTouchView } from "./animations";
 
 interface IconButtonProps {
   onPress?: any;

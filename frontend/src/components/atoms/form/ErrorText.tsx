@@ -1,6 +1,6 @@
-import { StyleSheet, Text } from "react-native";
-import React from "react";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import React from "react";
+import { StyleSheet, Text } from "react-native";
 
 interface ErrorTextProps {
   text: string;

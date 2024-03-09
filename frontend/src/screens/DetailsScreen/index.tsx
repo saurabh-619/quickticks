@@ -1,10 +1,10 @@
 import { CTAButton, Content, Layout } from "@components";
+import { BottomSheetModal } from "@gorhom/bottom-sheet";
+import { useDayContext } from "@hooks";
 import { DetailsScreenProps } from "@navigation";
 import React, { useRef } from "react";
 import { StyleSheet } from "react-native";
 import { BottomSheetMenu, DetailsHeader, TodoContent } from "./components";
-import { BottomSheetModal } from "@gorhom/bottom-sheet";
-import { useDayContext } from "@hooks";
 
 const DetailsScreen: React.FC<DetailsScreenProps> = ({
   navigation,

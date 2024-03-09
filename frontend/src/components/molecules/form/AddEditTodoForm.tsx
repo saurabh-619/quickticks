@@ -1,17 +1,16 @@
 import { AppInput, DeadlineInput } from "@components/atoms/form";
+import { MutateTodoScreen, StackNavigation } from "@navigation";
+import { useNavigation } from "@react-navigation/native";
 import { getUISize } from "@styles";
+import { Todo, TodoFormUI } from "@utils/schema";
 import { addTodoValidationSchema } from "@utils/validations";
 import { Formik } from "formik";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { TodoFormUI } from "../types";
 import AddSubTodo from "./AddSubTodo";
 import DescriptionRow from "./DescriptionRow";
 import NotificationRow from "./NotificationRow";
 import PriorityPicker from "./PriorityPicker";
-import { Todo } from "@utils/schema";
-import { useNavigation } from "@react-navigation/native";
-import { MutateTodoScreen, StackNavigation } from "@navigation";
 
 interface AddTodoFormProps {
   todo?: Todo;
@@ -19,7 +18,7 @@ interface AddTodoFormProps {
   onSubmit: any;
 }
 
-const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
+const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
   ({ todo, onSubmit, formType }, ref) => {
     const navigation = useNavigation<StackNavigation>();
 
@@ -104,7 +103,7 @@ const AddTodoForm = React.forwardRef<any, AddTodoFormProps>(
   }
 );
 
-export default AddTodoForm;
+export default AddEditTodoForm;
 
 const styles = StyleSheet.create({
   wrapper: {

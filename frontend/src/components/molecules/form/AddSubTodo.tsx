@@ -1,12 +1,12 @@
 import PlusIcon from "@assets/images/icons/plus.svg";
 import { ScalableTouchView } from "@components";
-import ErrorWrapper from "@components/atoms/form/ErrorWrapper";
+import { ErrorWrapper } from "@components/atoms/form";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import { nanoId } from "@utils";
+import { SubTodoUI } from "@utils/schema";
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { SubTodoUI } from "../types";
 import AddSubTodoModal from "./AddSubTodoModal";
 import SubTodoItem from "./SubTodoItem";
 

@@ -1,8 +1,8 @@
 import { getUISize } from "@styles";
+import { CustomStyle } from "@utils";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import ErrorText from "./ErrorText";
-import { CustomStyle } from "@utils";
 
 interface ErrorWrapperProps {
   error?: string;

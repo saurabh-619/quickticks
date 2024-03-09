@@ -1,11 +1,11 @@
 import { CTAButton, Content, Layout, PageTitle } from "@components";
+import { AddEditTodoForm } from "@components/molecules/form";
 import { useDayContext } from "@hooks";
 import { AddTodoScreenProps } from "@navigation";
 import { getUISize } from "@styles";
+import { TodoFormUI } from "@utils/schema";
 import React, { useRef } from "react";
 import { StyleSheet } from "react-native";
-import { AddTodoForm } from "./components";
-import { TodoFormUI } from "./types";
 
 const AddTodoScreen: React.FC<AddTodoScreenProps> = ({ navigation }) => {
   const { addATodo } = useDayContext();
@@ -27,7 +27,7 @@ const AddTodoScreen: React.FC<AddTodoScreenProps> = ({ navigation }) => {
     <Layout>
       <Content>
         <PageTitle title="add a todo" style={styles.title} />
-        <AddTodoForm
+        <AddEditTodoForm
           ref={formRef}
           onSubmit={handleOnSubmit}
           formType="ADD_TODO"

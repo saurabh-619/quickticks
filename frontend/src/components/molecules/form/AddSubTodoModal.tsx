@@ -2,12 +2,12 @@ import { ScalableTouchView } from "@components";
 import { AppInput } from "@components/atoms/form";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import { SubTodoUI } from "@utils/schema";
 import { addSubTodoValidationSchema } from "@utils/validations";
 import { Formik } from "formik";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import ReactNativeModal from "react-native-modal";
-import { SubTodoUI } from "../types";
 
 interface AddSubTodoModalProps {
   visible: boolean;

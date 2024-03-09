@@ -1,17 +1,12 @@
 import { appStyleConstants, getUISize } from "@styles";
 import { FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";
-import {
-  GestureResponderEvent,
-  Pressable,
-  StyleSheet,
-  Text,
-} from "react-native";
+import { StyleSheet, Text } from "react-native";
 import { ScalableTouchView } from "../atoms";
 
 interface CTAButtonProps {
   text: string;
-  onClick: (event: GestureResponderEvent) => void;
+  onClick: any;
 }
 
 const CTAButton: React.FC<CTAButtonProps> = ({ text, onClick }) => {

@@ -1,5 +1,4 @@
 import { useAsyncStorage } from "@react-native-async-storage/async-storage";
-import { TodoFormUI } from "@screens/AddTodoScreen/types";
 import {
   areAllCompleted,
   getDayProgress,
@@ -8,7 +7,7 @@ import {
   nanoId,
 } from "@utils";
 import { DB_KEY } from "@utils/constants";
-import { QuickTickDayData, SubTodo, Todo } from "@utils/schema";
+import { QuickTickDayData, SubTodo, Todo, TodoFormUI } from "@utils/schema";
 import React, { useEffect, useMemo, useState } from "react";
 
 type DayContextType = {

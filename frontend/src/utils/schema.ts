@@ -36,3 +36,18 @@ export type TodoListSectionItem = {
   priority: TodoPriority;
   todos: Todo[];
 };
+
+export type SubTodoUI = {
+  id: string;
+  title: string;
+  completedAt: NotRequiredString;
+};
+
+export type TodoFormUI = {
+  title: string;
+  subTodos: SubTodoUI[];
+  priority: TodoPriority;
+  deadline: NotRequiredString;
+  sendNotification: boolean;
+  description: string;
+};

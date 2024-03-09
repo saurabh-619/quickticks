@@ -1,7 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
 import { getUISize } from "@styles";
 import { CustomStyle } from "@utils";
+import React from "react";
+import { StyleSheet, View } from "react-native";
 
 interface ContentProps {
   children?: React.ReactNode;

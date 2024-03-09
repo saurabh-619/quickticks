@@ -1,11 +1,10 @@
 import MinusIcon from "@assets/images/icons/minus.svg";
-import { ScalableTouchView } from "@components";
-import TodoCircleIcon from "@screens/HomeScreen/components/atoms/TodoCircleIcon";
+import { ScalableTouchView, TodoCircleIcon } from "@components";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import { SubTodoUI } from "@utils/schema";
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { SubTodoUI } from "../types";
 
 interface SubTodoItemProps {
   subTodo: SubTodoUI;

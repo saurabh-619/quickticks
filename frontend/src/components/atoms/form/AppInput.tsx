@@ -1,8 +1,7 @@
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";
-import { StyleSheet, TextInput, TextInputProps, View } from "react-native";
-import ErrorText from "./ErrorText";
+import { StyleSheet, TextInput, TextInputProps } from "react-native";
 import ErrorWrapper from "./ErrorWrapper";
 
 interface AppInputProps extends TextInputProps {

@@ -1,5 +1,5 @@
 import BellIcon from "@assets/images/icons/bell.svg";
-import AppSwitch from "@components/atoms/form/AppSwitch";
+import { AppSwitch } from "@components/atoms/form";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";

@@ -1,17 +1,16 @@
-import { StyleSheet, Text, View } from "react-native";
-import React, { useMemo } from "react";
+import { Divider } from "@components";
+import SubTodoList from "@screens/HomeScreen/components/atoms/SubTodoList";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
-import { Todo } from "@utils/schema";
 import {
   getEllipsedText,
-  getNotificationString,
   getRemainingTimeFromCurrent,
   getTimeString,
 } from "@utils";
+import { Todo } from "@utils/schema";
+import React, { useMemo } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
-import { Divider } from "@components";
-import SubTodoList from "@screens/HomeScreen/components/atoms/SubTodoList";
 
 interface TodoContentProps {
   todo: Todo;
@@ -31,6 +30,10 @@ const TodoContent: React.FC<TodoContentProps> = ({ todo }) => {
       style,
     };
   }, [todo]);
+
+  const getNotificationString = (sendNotification: boolean) => {
+    return `turned ${sendNotification ? "on" : "off"}`;
+  };
 
   return (
     <ScrollView

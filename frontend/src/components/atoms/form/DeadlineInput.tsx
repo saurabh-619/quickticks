@@ -7,7 +7,7 @@ import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import { NotRequiredString } from "@utils";
 import React, { useState } from "react";
 import { StyleSheet, Text } from "react-native";
-import ScalableTouchView from "../animations/ScalableTouchView";
+import { ScalableTouchView } from "../animations";
 import ErrorWrapper from "./ErrorWrapper";
 
 interface DeadlineInputProps {

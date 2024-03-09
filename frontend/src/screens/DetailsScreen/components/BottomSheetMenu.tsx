@@ -17,10 +17,10 @@ import { StyleSheet, Text } from "react-native";
 
 import EditIcon from "@assets/images/icons/edit.svg";
 import DeleteIcon from "@assets/images/icons/trash.svg";
-import { useNavigation } from "@react-navigation/native";
-import { StackNavigation } from "@navigation";
-import { Todo } from "@utils/schema";
 import { useDayContext } from "@hooks";
+import { StackNavigation } from "@navigation";
+import { useNavigation } from "@react-navigation/native";
+import { Todo } from "@utils/schema";
 
 interface BottomSheetMenuProps {
   todo: Todo;

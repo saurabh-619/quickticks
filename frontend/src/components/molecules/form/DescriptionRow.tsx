@@ -1,6 +1,6 @@
 import PaperIcon from "@assets/images/icons/paper.svg";
 import { ScalableTouchView } from "@components";
-import ErrorWrapper from "@components/atoms/form/ErrorWrapper";
+import { ErrorWrapper } from "@components/atoms/form";
 import { MutateTodoScreen, RootStackParamList } from "@navigation";
 import { RouteProp, useRoute } from "@react-navigation/native";
 import { getUISize } from "@styles";
