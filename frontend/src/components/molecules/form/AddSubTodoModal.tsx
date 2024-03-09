@@ -27,6 +27,8 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
     resetForm?.();
   };
 
+  const getActionText = () => (oldData ? "edit" : "add");
+
   const initialValues = {
     title: oldData?.title ?? "",
   };
@@ -66,7 +68,7 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
                   <Text style={styles.cancelCTA}>cancel</Text>
                 </ScalableTouchView>
                 <ScalableTouchView onPress={handleSubmit}>
-                  <Text style={styles.createNewCTA}>add</Text>
+                  <Text style={styles.createNewCTA}>{getActionText()}</Text>
                 </ScalableTouchView>
               </View>
             </View>
