@@ -1,5 +1,5 @@
 import PaperIcon from "@assets/images/icons/paper.svg";
-import { ScalableTouchView } from "@components";
+import { LinkText } from "@components";
 import { ErrorWrapper } from "@components/atoms/form";
 import { MutateTodoScreen, RootStackParamList } from "@navigation";
 import { RouteProp, useRoute } from "@react-navigation/native";
@@ -33,9 +33,12 @@ const DescriptionRow: React.FC<DescriptionRowProps> = ({
           <PaperIcon style={styles.paper} />
           <Text style={styles.title}>details</Text>
         </View>
-        <ScalableTouchView onPress={handleAddDescriptionPress}>
-          <Text style={styles.createNewCTA}>jot it!</Text>
-        </ScalableTouchView>
+        <LinkText
+          onPress={handleAddDescriptionPress}
+          text="jot it!"
+          underline
+          textStyle={styles.createNewCTA}
+        />
       </View>
     </ErrorWrapper>
   );
@@ -65,11 +68,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   createNewCTA: {
-    color: COLORS.brand,
-    fontFamily: FONTFAMILY.SEMIBOLD,
     fontSize: FONTSIZES.CAPTION,
-    textDecorationLine: "underline",
-    textDecorationColor: COLORS.brand,
     paddingHorizontal: getUISize(1),
   },
 });

@@ -1,4 +1,4 @@
-import { ScalableTouchView } from "@components";
+import { LinkText, ScalableTouchView } from "@components";
 import { AppInput } from "@components/atoms/form";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
@@ -67,9 +67,7 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
                 <ScalableTouchView onPress={handleDismiss(resetForm)}>
                   <Text style={styles.cancelCTA}>cancel</Text>
                 </ScalableTouchView>
-                <ScalableTouchView onPress={handleSubmit}>
-                  <Text style={styles.createNewCTA}>{getActionText()}</Text>
-                </ScalableTouchView>
+                <LinkText onPress={handleSubmit} text={getActionText()} />
               </View>
             </View>
           )}
@@ -111,11 +109,6 @@ const styles = StyleSheet.create({
   },
   cancelCTA: {
     color: COLORS.neutral[400],
-    fontFamily: FONTFAMILY.SEMIBOLD,
-    fontSize: FONTSIZES.TITLE2,
-  },
-  createNewCTA: {
-    color: COLORS.brand,
     fontFamily: FONTFAMILY.SEMIBOLD,
     fontSize: FONTSIZES.TITLE2,
   },

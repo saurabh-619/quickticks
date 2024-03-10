@@ -14,7 +14,7 @@ export type RootStackParamList = {
     todo?: Todo;
     callBackScreen: MutateTodoScreen;
   };
-  DETAILS: { todo: Todo };
+  DETAILS: { todoId: string };
   EDIT_TODO: { todo: Todo; descriptionText?: string };
 };
 

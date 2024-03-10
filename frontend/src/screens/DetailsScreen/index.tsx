@@ -1,19 +1,24 @@
-import { CTAButton, Content, Layout } from "@components";
+import { Blank, CTAButton, Content, Layout } from "@components";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { useDayContext } from "@hooks";
 import { DetailsScreenProps } from "@navigation";
-import React, { useRef } from "react";
-import { StyleSheet } from "react-native";
+import { Todo } from "@utils/schema";
+import React, { useMemo, useRef } from "react";
 import { BottomSheetMenu, DetailsHeader, TodoContent } from "./components";
 
 const DetailsScreen: React.FC<DetailsScreenProps> = ({
   navigation,
   route: {
-    params: { todo },
+    params: { todoId },
   },
 }) => {
-  const { markATodoCompleted, markATodoUncompleted } = useDayContext();
+  const { dayData, markATodoCompleted, markATodoUncompleted } = useDayContext();
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
+
+  const todo = useMemo(
+    () => dayData?.todos.find((t) => t.id === todoId) || {},
+    [dayData?.todos]
+  ) as Todo;
 
   const handleClose = () => navigation.goBack();
   const openMenu = () => {
@@ -32,6 +37,10 @@ const DetailsScreen: React.FC<DetailsScreenProps> = ({
 
   const getCTAText = () => `mark as ${todo.completedAt ? "un" : ""}completed`;
 
+  if (Object.keys(todo).length === 0) {
+    return <Blank />;
+  }
+
   return (
     <BottomSheetMenu ref={bottomSheetModalRef} todo={todo}>
       <Layout>
@@ -46,5 +55,3 @@ const DetailsScreen: React.FC<DetailsScreenProps> = ({
 };
 
 export default DetailsScreen;
-
-const styles = StyleSheet.create({});

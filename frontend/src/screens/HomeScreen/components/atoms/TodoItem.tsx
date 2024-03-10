@@ -39,7 +39,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
   };
 
   const handleTodoClicked = () => {
-    navigation.navigate("DETAILS", { todo });
+    navigation.navigate("DETAILS", { todoId: todo.id });
   };
 
   const toggleTodoExpand = () => setIsTodoExpanded((p) => !p);

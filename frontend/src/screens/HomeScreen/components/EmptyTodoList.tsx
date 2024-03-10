@@ -1,4 +1,4 @@
-import { ScalableTouchView } from "@components";
+import { LinkText } from "@components";
 import { StackNavigation } from "@navigation";
 import { useNavigation } from "@react-navigation/native";
 import { getUISize } from "@styles";
@@ -16,9 +16,7 @@ const EmptyTodoList = () => {
       <Text style={styles.noTodoText}>
         The calm before the productivity storm! Ready to kickstart your day?
       </Text>
-      <ScalableTouchView onPress={handleAddNewTodoPress}>
-        <Text style={styles.createNewCTA}>+ add now</Text>
-      </ScalableTouchView>
+      <LinkText onPress={handleAddNewTodoPress} text="+ add now" underline />
     </View>
   );
 };
@@ -38,12 +36,5 @@ const styles = StyleSheet.create({
     fontSize: FONTSIZES.CAPTION,
     color: COLORS.neutral[200],
     marginBottom: getUISize(1),
-  },
-  createNewCTA: {
-    color: COLORS.brand,
-    fontFamily: FONTFAMILY.SEMIBOLD,
-    fontSize: FONTSIZES.TITLE2,
-    textDecorationLine: "underline",
-    textDecorationColor: COLORS.brand,
   },
 });
