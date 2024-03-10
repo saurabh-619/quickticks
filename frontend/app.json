@@ -4,7 +4,7 @@
     "slug": "quickticks",
     "version": "1.0.0",
     "orientation": "portrait",
-    "owner": "saurabh-107",
+    "owner": "saurabh107",
     "githubUrl": "https://github.com/saurabh-619/quickticks",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
@@ -13,7 +13,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#21242A"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true
     },
@@ -21,7 +23,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#21242A"
-      }
+      },
+      "package": "com.saurabh107.quickticks"
     },
     "web": {
       "favicon": "./assets/images/icon.png"
@@ -38,6 +41,11 @@
           ]
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "112fcb55-427c-4d71-84f7-7ca6747def32"
+      }
+    }
   }
 }

@@ -7,6 +7,7 @@ import {
   nanoId,
 } from "@utils";
 import { DB_KEY } from "@utils/constants";
+import { notificationService } from "@utils/notifications";
 import { QuickTickDayData, SubTodo, Todo, TodoFormUI } from "@utils/schema";
 import React, { useEffect, useMemo, useState } from "react";
 
@@ -41,6 +42,20 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
   const { setItem, getItem, removeItem } = useAsyncStorage(DB_KEY);
   const [isDBLoading, setIsDBLoading] = useState(true);
   const [dayData, setDayData] = useState<QuickTickDayData | null>(null);
+
+  useEffect(() => {
+    async function setupNotification() {
+      const granted =
+        await notificationService.requestForNotificationPermissions();
+      if (granted) {
+        console.log("we have the notification permission");
+      } else {
+        console.log("we don't have the notification permission");
+      }
+    }
+
+    setupNotification();
+  }, []);
 
   useEffect(() => {
     if (!isDBLoading) {
@@ -191,6 +206,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
   };
 
   const addATodo = (todoData: TodoFormUI) => {
+    console.log({ todoData });
     const subTodosData: SubTodo[] = todoData.subTodos.map((subTodo) => ({
       ...subTodo,
       updatedAt: null,
@@ -234,6 +250,8 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       completedAt,
       todos: updatedTodos,
     } as QuickTickDayData;
+
+    notificationService.scheduleNotification(newTodo);
 
     setDayData(updatedDayData);
   };
@@ -292,6 +310,9 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       completedAt,
       progress,
     } as QuickTickDayData;
+
+    notificationService.scheduleNotification(updatedTodo);
+
     setDayData(updatedDayData);
   };
 

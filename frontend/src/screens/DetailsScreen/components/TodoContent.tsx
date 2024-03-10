@@ -60,7 +60,7 @@ const TodoContent: React.FC<TodoContentProps> = ({ todo }) => {
         <View>
           <Text style={[styles.sectionTitle, styles.textRight]}>reminder</Text>
           <Text style={styles.sectionValue}>
-            {getNotificationString(todo.sendNotification)}
+            {getNotificationString(Boolean(todo.sendNotification))}
           </Text>
         </View>
       </View>
