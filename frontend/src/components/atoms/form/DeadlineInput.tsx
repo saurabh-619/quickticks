@@ -26,7 +26,19 @@ const DeadlineInput: React.FC<DeadlineInputProps> = ({
   const onChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
     if (selectedDate) {
       setDate(selectedDate);
-      if (event.type === "set") onSubmit(selectedDate.toISOString());
+      if (event.type === "set") {
+        // set correct date if prev date set
+        const todayDate = new Date();
+        const currentDate = new Date(
+          todayDate.getFullYear(),
+          todayDate.getMonth(),
+          todayDate.getDate(),
+          selectedDate.getHours(),
+          selectedDate.getMinutes(),
+          selectedDate.getSeconds()
+        );
+        onSubmit(currentDate.toISOString());
+      }
     }
   };
 
