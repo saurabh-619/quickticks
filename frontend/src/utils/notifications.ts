@@ -28,15 +28,18 @@ const scheduleNotification = async (todo: Todo) => {
       return cancelNotification(todo.id);
     }
 
+    const deadline = new Date(todo.deadline);
+    const reminderTime = new Date(deadline.getTime() - 15 * 60 * 1000);
+
     await Notification.scheduleNotificationAsync({
       content: {
-        title: "Knock knock!",
-        body: "Todo's up in 15 min, you've got it.",
+        title: "Knock knock⏰",
+        body: "Hey, don't forget! Your todo is just 15 minutes away. You've got this! 🌟📝",
         badge: 1,
         data: { todoId },
       },
       trigger: {
-        date: new Date(todo.deadline),
+        date: reminderTime,
       },
       identifier: todo.id,
     });
