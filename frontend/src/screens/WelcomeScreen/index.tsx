@@ -1,4 +1,5 @@
 import { CTAButton, Content, FadeView, Layout } from "@components";
+import { useAppSettings } from "@hooks";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";
@@ -8,8 +9,11 @@ import { WelcomeScreenProps } from "../../navigation";
 const circleImgSource = require("@assets/images/circle.png");
 
 const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
+  const { setAppDBSettings } = useAppSettings();
+
   const onCTAClick = () => {
     navigation.push("HOME");
+    setAppDBSettings({ welcomeScreenViewed: true });
   };
 
   return (

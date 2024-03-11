@@ -1,5 +1,5 @@
 import { DayProvider } from "@context";
-import { useAppFonts } from "@hooks";
+import { useAppFonts, useAppSettings } from "@hooks";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
@@ -18,9 +18,10 @@ import { RootStackParamList } from "../types";
 const RootStack = createStackNavigator<RootStackParamList>();
 
 const RootNavigation = () => {
+  const { appSettings } = useAppSettings();
   const { fontsLoaded, fontError, onLayoutRootView } = useAppFonts();
 
-  if (!fontsLoaded && !fontError) {
+  if ((!fontsLoaded && !fontError) || !appSettings) {
     return null;
   }
 
@@ -29,7 +30,9 @@ const RootNavigation = () => {
       <SafeAreaView style={styles.navHack} onLayout={onLayoutRootView}>
         <NavigationContainer theme={navigationContainerTheme}>
           <RootStack.Navigator
-            initialRouteName="HOME"
+            initialRouteName={
+              appSettings?.welcomeScreenViewed ? "HOME" : "WELCOME"
+            }
             screenOptions={rootScreenOptions}
           >
             <RootStack.Screen name="WELCOME" component={WelcomeScreen} />

@@ -15,9 +15,13 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
     <Layout>
       <Content>
         <Header />
-        {dayData?.todos.length !== 0 ? <TodoList /> : <EmptyTodoList />}
+        {dayData && dayData.todos.length !== 0 ? (
+          <TodoList />
+        ) : (
+          <EmptyTodoList />
+        )}
       </Content>
-      {dayData?.todos.length !== 0 && (
+      {dayData && dayData.todos.length !== 0 && (
         <CTAButton text="add a new todo" onClick={handleAddTodo} />
       )}
     </Layout>

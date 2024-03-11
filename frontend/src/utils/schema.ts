@@ -51,3 +51,7 @@ export type TodoFormUI = {
   sendNotification: boolean;
   description: string;
 };
+
+export type AppSetting = {
+  welcomeScreenViewed?: boolean;
+};

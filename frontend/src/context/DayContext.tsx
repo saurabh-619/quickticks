@@ -206,7 +206,6 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
   };
 
   const addATodo = (todoData: TodoFormUI) => {
-    console.log({ todoData });
     const subTodosData: SubTodo[] = todoData.subTodos.map((subTodo) => ({
       ...subTodo,
       updatedAt: null,

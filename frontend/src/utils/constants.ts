@@ -186,4 +186,5 @@ export const DAYS = [
   "saturday",
 ];
 
+export const SETTINGS_KEY = "SETTINGS";
 export const DB_KEY = "DAY_DATA";
