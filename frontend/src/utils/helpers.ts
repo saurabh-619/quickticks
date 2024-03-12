@@ -50,7 +50,7 @@ export const isDbDataStale = (startedAt?: string) => {
   const currentDate = new Date().toLocaleDateString();
   console.log(startedAt, currentDate);
   // return currentDate.slice(0, 10) !== startedAt.slice(0, 10);
-  return false;
+  return true;
 };
 
 export const getCurrentDayString = () => DAYS[new Date().getDay()];

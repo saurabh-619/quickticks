@@ -5,11 +5,7 @@ export function useDayContext() {
   const dayContext = useContext(DayContext);
 
   if (dayContext === undefined) {
-    throw new Error(
-      `useDayContext must be used within a ${
-        DayContext.displayName ?? "DayProvider"
-      }`
-    );
+    throw new Error("useDayContext must be used within a DayProvider");
   }
 
   return dayContext;

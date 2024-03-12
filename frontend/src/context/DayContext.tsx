@@ -1,3 +1,4 @@
+import { useToastContext } from "@hooks/useToastContext";
 import { useAsyncStorage } from "@react-native-async-storage/async-storage";
 import {
   areAllCompleted,
@@ -22,7 +23,7 @@ type DayContextType = {
   deleteATodo: ((id: string) => void) | null;
 };
 
-const initialState: DayContextType = {
+const defaultValue: DayContextType = {
   dayData: null,
   markATodoCompleted: null,
   markATodoUncompleted: null,
@@ -33,12 +34,13 @@ const initialState: DayContextType = {
   deleteATodo: null,
 };
 
-export const DayContext = React.createContext<DayContextType>(initialState);
+export const DayContext = React.createContext<DayContextType>(defaultValue);
 DayContext.displayName = "DayContext";
 
 export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
   children,
 }) => {
+  const { showToast } = useToastContext();
   const { setItem, getItem, removeItem } = useAsyncStorage(DB_KEY);
   const [isDBLoading, setIsDBLoading] = useState(true);
   const [dayData, setDayData] = useState<QuickTickDayData | null>(null);
@@ -76,6 +78,10 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     let newDayData: QuickTickDayData | null = dbData;
     if (isDataStale) {
       newDayData = null;
+      showToast?.({
+        type: "warning",
+        message: "cleaning the slate",
+      });
       await removeItem();
     }
 
@@ -251,7 +257,10 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     } as QuickTickDayData;
 
     notificationService.scheduleNotification(newTodo);
-
+    showToast?.({
+      type: "success",
+      message: "new todo added successfully",
+    });
     setDayData(updatedDayData);
   };
 
@@ -311,7 +320,10 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     } as QuickTickDayData;
 
     notificationService.scheduleNotification(updatedTodo);
-
+    showToast?.({
+      type: "success",
+      message: "todo edited successfully",
+    });
     setDayData(updatedDayData);
   };
 
@@ -328,6 +340,10 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       progress,
       completedAt,
     };
+    showToast?.({
+      type: "success",
+      message: "todo deleted successfully",
+    });
     setDayData(updatedDayData);
   };
 
