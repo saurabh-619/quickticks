@@ -44,13 +44,12 @@ export const nanoId = (len = 8) => {
 };
 
 export const isDbDataStale = (startedAt?: string) => {
-  if (!startedAt) return true;
+  if (!startedAt) return false;
 
   startedAt = new Date(startedAt).toLocaleDateString();
   const currentDate = new Date().toLocaleDateString();
-  console.log(startedAt, currentDate);
-  // return currentDate.slice(0, 10) !== startedAt.slice(0, 10);
-  return true;
+
+  return currentDate.slice(0, 10) !== startedAt.slice(0, 10);
 };
 
 export const getCurrentDayString = () => DAYS[new Date().getDay()];

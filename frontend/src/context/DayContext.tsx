@@ -73,20 +73,24 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     }
     const dbData = JSON.parse(dbJson) as QuickTickDayData;
 
-    const isDataStale = isDbDataStale(dbData?.startedAt);
-    console.log({ isDataStale });
     let newDayData: QuickTickDayData | null = dbData;
-    if (isDataStale) {
-      newDayData = null;
-      showToast?.({
-        type: "warning",
-        message: "cleaning the slate",
-      });
-      await removeItem();
-    }
-
     setDayData(newDayData);
     setIsDBLoading(false);
+
+    const isDataStale = isDbDataStale(dbData?.startedAt);
+    console.log({ isDataStale });
+
+    if (isDataStale) {
+      showToast?.({
+        type: "warning",
+        message:
+          "out with the old, in with the new! 🚀 clearing yesterday's todos in 10 seconds!",
+      });
+      setTimeout(async () => {
+        await removeItem();
+        setDayData(null);
+      }, 10000);
+    }
   };
 
   useEffect(() => {
