@@ -13,6 +13,7 @@ interface ScalableTouchViewProps extends TouchableOpacityProps {
   animatedScale?: number;
   animatedOpacity?: number;
   delay?: number;
+  onPress: any;
   delayPressOut?: number;
   style?: CustomStyle | CustomStyle[];
   children?: React.ReactNode;
