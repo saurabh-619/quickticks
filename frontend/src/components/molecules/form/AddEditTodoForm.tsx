@@ -3,7 +3,7 @@ import { MutateTodoScreen, StackNavigation } from "@navigation";
 import { useNavigation } from "@react-navigation/native";
 import { getUISize } from "@styles";
 import { Todo, TodoFormUI } from "@utils/schema";
-import { addTodoValidationSchema } from "@utils/validations";
+import { todoValidationSchema } from "@utils/validations";
 import { Formik } from "formik";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
@@ -42,7 +42,7 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
           innerRef={ref}
           initialValues={initialValues}
           onSubmit={onSubmit}
-          validationSchema={addTodoValidationSchema}
+          validationSchema={todoValidationSchema}
         >
           {({ handleBlur, handleChange, values, setFieldValue, errors }) => (
             <View style={styles.wrapper}>

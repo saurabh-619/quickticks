@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 import { allPriorities } from "./helpers";
 
-export const addTodoValidationSchema = Yup.object().shape({
+export const todoValidationSchema = Yup.object().shape({
   title: Yup.string()
     .required("title is required")
     .trim()
@@ -38,13 +38,17 @@ export const addTodoValidationSchema = Yup.object().shape({
     .notRequired()
     .trim()
     .min(10, "too short!")
-    .max(750, "too long!"),
+    .max(1500, "too long!"),
 });
 
-export const addSubTodoValidationSchema = Yup.object().shape({
+export const subTodoValidationSchema = Yup.object().shape({
   title: Yup.string()
     .required("subtodo title is required")
     .trim()
     .min(5, "too short!")
     .max(40, "too long!"),
+});
+
+export const descriptionValidationSchema = Yup.object().shape({
+  description: Yup.string().trim().min(10, "too short!").max(1500, "too long!"),
 });

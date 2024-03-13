@@ -3,7 +3,7 @@ import { AppInput } from "@components/atoms/form";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import { SubTodoUI } from "@utils/schema";
-import { addSubTodoValidationSchema } from "@utils/validations";
+import { subTodoValidationSchema } from "@utils/validations";
 import { Formik } from "formik";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -49,7 +49,7 @@ const AddSubTodoModal: React.FC<AddSubTodoModalProps> = ({
         <Formik
           initialValues={initialValues}
           onSubmit={(values) => onSubmit(values.title, oldData?.id)}
-          validationSchema={addSubTodoValidationSchema}
+          validationSchema={subTodoValidationSchema}
         >
           {({ values, handleChange, resetForm, handleSubmit, errors }) => (
             <View style={styles.modal}>
