@@ -60,6 +60,13 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
   }, []);
 
   useEffect(() => {
+    if (dayData?.completedAt) {
+      showToast?.({
+        message:
+          "mission accomplished! 🎉 all tasks for today have been conquered!",
+        delay: 3000,
+      });
+    }
     if (!isDBLoading) {
       setItem(JSON.stringify(dayData));
     }
@@ -264,6 +271,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     showToast?.({
       type: "success",
       message: "new todo added successfully",
+      delay: 1000,
     });
     setDayData(updatedDayData);
   };
@@ -327,6 +335,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     showToast?.({
       type: "success",
       message: "todo edited successfully",
+      delay: 1000,
     });
     setDayData(updatedDayData);
   };
@@ -336,7 +345,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
 
     const todos = dayData.todos.filter((todo) => todo.id !== id);
     const progress = getDayProgress(todos);
-    const completedAt = progress === 1 ? new Date().toISOString() : null;
+    const completedAt = null;
 
     const updatedDayData: QuickTickDayData = {
       ...dayData,
@@ -347,6 +356,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
     showToast?.({
       type: "success",
       message: "todo deleted successfully",
+      delay: 1000,
     });
     setDayData(updatedDayData);
   };

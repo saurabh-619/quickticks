@@ -14,12 +14,14 @@ type Toast = {
   title?: string;
   message: string;
   visible?: boolean;
-  type: ToastType;
+  type?: ToastType;
 };
+
+type ShowToastInput = Toast & { delay?: number };
 
 type ToastContextType = {
   toast: Toast | null;
-  showToast: ((toastData: Toast) => void) | null;
+  showToast: ((toastData: ShowToastInput) => void) | null;
   hideToast: ((id: string) => void) | null;
 };
 
@@ -45,8 +47,14 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
     }
   }, [toast]);
 
-  const showToast = (toastData: Toast) => {
-    setToast({ ...toastData, id: nanoId(), visible: true });
+  const showToast = ({
+    type = "success",
+    delay = 0,
+    ...toastData
+  }: ShowToastInput) => {
+    setTimeout(() => {
+      setToast({ type, ...toastData, id: nanoId(), visible: true });
+    }, delay);
   };
 
   const hideToast = useCallback(
