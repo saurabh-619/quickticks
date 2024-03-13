@@ -1,7 +1,7 @@
 import { CustomStyle } from "@utils";
 import React from "react";
-import { TouchableWithoutFeedback } from "react-native";
-import { TouchableWithoutFeedbackProps } from "react-native-gesture-handler";
+import { TouchableOpacity, TouchableWithoutFeedback } from "react-native";
+import { TouchableOpacityProps } from "react-native-gesture-handler";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -9,13 +9,14 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 
-interface ScalableTouchViewProps extends TouchableWithoutFeedbackProps {
+interface ScalableTouchViewProps extends TouchableOpacityProps {
   animatedScale?: number;
   animatedOpacity?: number;
   delay?: number;
   delayPressOut?: number;
   style?: CustomStyle | CustomStyle[];
   children?: React.ReactNode;
+  withoutOpacity?: boolean;
 }
 
 const ScalableTouchView: React.FC<ScalableTouchViewProps> = ({
@@ -26,6 +27,7 @@ const ScalableTouchView: React.FC<ScalableTouchViewProps> = ({
   onPress,
   style,
   children,
+  withoutOpacity = false,
   ...rest
 }) => {
   const scaleAndOpacity = useSharedValue({ scale: 1, opacity: 1 });
@@ -50,8 +52,10 @@ const ScalableTouchView: React.FC<ScalableTouchViewProps> = ({
     opacity: scaleAndOpacity.value.opacity,
   }));
 
+  const Button = withoutOpacity ? TouchableWithoutFeedback : TouchableOpacity;
+
   return (
-    <TouchableWithoutFeedback
+    <Button
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       delayPressOut={delayPressOut}
@@ -62,7 +66,7 @@ const ScalableTouchView: React.FC<ScalableTouchViewProps> = ({
       >
         {children}
       </Animated.View>
-    </TouchableWithoutFeedback>
+    </Button>
   );
 };
 

@@ -11,7 +11,7 @@ interface CTAButtonProps {
 
 const CTAButton: React.FC<CTAButtonProps> = ({ text, onClick }) => {
   return (
-    <ScalableTouchView style={styles.cta} onPress={onClick}>
+    <ScalableTouchView style={styles.cta} onPress={onClick} withoutOpacity>
       <Text style={styles.text}>{text}</Text>
     </ScalableTouchView>
   );
