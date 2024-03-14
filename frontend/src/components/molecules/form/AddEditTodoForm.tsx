@@ -11,6 +11,7 @@ import AddSubTodo from "./AddSubTodo";
 import DescriptionRow from "./DescriptionRow";
 import NotificationRow from "./NotificationRow";
 import PriorityPicker from "./PriorityPicker";
+import { useToastContext } from "@hooks/useToastContext";
 
 interface AddTodoFormProps {
   todo?: Todo;
@@ -20,6 +21,7 @@ interface AddTodoFormProps {
 
 const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
   ({ todo, onSubmit, formType }, ref) => {
+    const { showToast } = useToastContext();
     const navigation = useNavigation<StackNavigation>();
 
     const initialValues = {
@@ -76,9 +78,15 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
               />
               <NotificationRow
                 value={values.sendNotification}
-                onChange={(value: boolean) =>
-                  setFieldValue("sendNotification", value)
-                }
+                onChange={(value: boolean) => {
+                  if (values.deadline === null) {
+                    return showToast?.({
+                      message: "please set the deadline first",
+                      type: "error",
+                    });
+                  }
+                  setFieldValue("sendNotification", value);
+                }}
               />
               <DescriptionRow
                 error={errors.description}
