@@ -3,8 +3,14 @@ import { SETTINGS_KEY } from "@utils/constants";
 import { AppSetting } from "@utils/schema";
 import { useEffect, useState } from "react";
 
+const defaultAppSettings: AppSetting = {
+  welcomeScreenViewed: false,
+};
+
 export function useAppSettings() {
-  const [appSettings, setAppSettings] = useState<AppSetting>();
+  const [loading, setLoading] = useState(true);
+  const [appSettings, setAppSettings] =
+    useState<AppSetting>(defaultAppSettings);
 
   const { getItem, setItem } = useAsyncStorage(SETTINGS_KEY);
 
@@ -24,6 +30,8 @@ export function useAppSettings() {
       settingsJson && setAppSettings(JSON.parse(settingsJson));
     } catch (error) {
       console.log("Error while fetching app settings from db - ", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -31,5 +39,5 @@ export function useAppSettings() {
     getSettings();
   }, []);
 
-  return { appSettings, setAppDBSettings };
+  return { appSettings, setAppDBSettings, appSettingsLoading: loading };
 }

@@ -19,10 +19,10 @@ import Toast from "@components/molecules/Toast";
 const RootStack = createStackNavigator<RootStackParamList>();
 
 const RootNavigation = () => {
-  const { appSettings } = useAppSettings();
+  const { appSettings, appSettingsLoading } = useAppSettings();
   const { fontsLoaded, fontError, onLayoutRootView } = useAppFonts();
 
-  if ((!fontsLoaded && !fontError) || !appSettings) {
+  if ((!fontsLoaded && !fontError) || appSettingsLoading) {
     return null;
   }
 

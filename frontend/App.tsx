@@ -1,8 +1,8 @@
-import "react-native-gesture-handler"; // required for Stack nav
-import { RootNavigation } from "./src/navigation";
-import React from "react";
-import { StatusBar } from "expo-status-bar";
+import { RootNavigation } from "@navigation";
 import { statusBarStyleProps } from "@styles";
+import { StatusBar } from "expo-status-bar";
+import React from "react";
+import "react-native-gesture-handler"; // required for Stack nav
 
 export default function App() {
   return (
