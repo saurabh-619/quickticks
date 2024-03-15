@@ -15,6 +15,7 @@ export type Todo = {
   title: string;
   priority: TodoPriority;
   sendNotification: boolean;
+  notifyBefore: number;
   subTodos: SubTodo[];
   description: string;
   emoji: NotRequiredString;
@@ -49,8 +50,11 @@ export type TodoFormUI = {
   priority: TodoPriority;
   deadline: NotRequiredString;
   sendNotification: boolean;
+  notifyBefore: number;
   description: string;
 };
+
+export type NotificationChangeType = "notifyBefore" | "sendNotification";
 
 export type AppSetting = {
   welcomeScreenViewed?: boolean;

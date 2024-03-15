@@ -1,3 +1,4 @@
+import CloseIcon from "@assets/images/icons/close.svg";
 import {
   DateTimePickerAndroid,
   DateTimePickerEvent,
@@ -12,7 +13,7 @@ import ErrorWrapper from "./ErrorWrapper";
 
 interface DeadlineInputProps {
   value: NotRequiredString;
-  onSubmit: (newDeadline: string) => void;
+  onSubmit: (newDeadline: string | null) => void;
   error?: string;
 }
 
@@ -42,6 +43,8 @@ const DeadlineInput: React.FC<DeadlineInputProps> = ({
     }
   };
 
+  const clearDeadline = () => onSubmit(null);
+
   const handleInputPress = () => {
     DateTimePickerAndroid.open({
       mode: "time",
@@ -59,6 +62,11 @@ const DeadlineInput: React.FC<DeadlineInputProps> = ({
             ? new Date(value).toLocaleTimeString()
             : "set the task's quest deadline..."}
         </Text>
+        {value && (
+          <ScalableTouchView onPress={clearDeadline}>
+            <CloseIcon style={styles.closeIcon} />
+          </ScalableTouchView>
+        )}
       </ScalableTouchView>
     </ErrorWrapper>
   );
@@ -72,10 +80,18 @@ const styles = StyleSheet.create({
     paddingVertical: getUISize(1.75),
     backgroundColor: COLORS.neutral[800],
     borderRadius: 3,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   text: {
     color: COLORS.neutral[400],
     fontSize: FONTSIZES.BODY,
     fontFamily: FONTFAMILY.MEDIUM,
+  },
+  closeIcon: {
+    height: getUISize(2),
+    width: getUISize(2),
+    color: COLORS.neutral[600],
   },
 });

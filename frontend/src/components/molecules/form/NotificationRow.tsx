@@ -1,29 +1,45 @@
 import BellIcon from "@assets/images/icons/bell.svg";
+import { ScalableTouchView } from "@components/atoms";
 import { AppSwitch } from "@components/atoms/form";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
+import { NotificationChangeType } from "@utils/schema";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 interface NotificationRowProps {
-  value: boolean;
-  onChange: (value: boolean) => void;
+  sendNotificationValue: boolean;
+  notifyBeforeValue: number;
+  getNextNotifyBeforeTime: () => number;
+  onChange: (value: boolean | number, type: NotificationChangeType) => void;
 }
 
 const NotificationRow: React.FC<NotificationRowProps> = ({
-  value,
+  sendNotificationValue,
+  notifyBeforeValue,
+  getNextNotifyBeforeTime,
   onChange,
 }) => {
+  const handleTimePress = () => {
+    const nextNotifyTime = getNextNotifyBeforeTime();
+    onChange(nextNotifyTime, "notifyBefore");
+  };
+
+  const handleSendNotificationChange = (newValue: boolean) =>
+    onChange(newValue, "sendNotification");
+
   return (
     <View style={styles.row}>
       <View style={styles.left}>
         <BellIcon style={styles.bell} />
         <Text style={styles.title}>reminder</Text>
-        <Text style={styles.time}>(15 min before)</Text>
+        <ScalableTouchView onPress={handleTimePress} animatedScale={0.99}>
+          <Text style={styles.time}>({notifyBeforeValue} min before)</Text>
+        </ScalableTouchView>
       </View>
       <AppSwitch
-        value={value}
-        onChange={onChange}
+        value={sendNotificationValue}
+        onChange={handleSendNotificationChange}
         inActiveTrackColor={COLORS.neutral[800]}
         activeTrackColor={COLORS.brand}
         thumbColor={COLORS.white}
@@ -56,9 +72,11 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   time: {
-    paddingTop: getUISize(0.5),
+    paddingTop: getUISize(0.25),
+    marginLeft: getUISize(-0.5),
     fontFamily: FONTFAMILY.REGULAR,
     fontSize: FONTSIZES.CAPTION,
     color: COLORS.neutral[600],
+    textDecorationLine: "underline",
   },
 });

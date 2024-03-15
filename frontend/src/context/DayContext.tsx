@@ -239,6 +239,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       title: todoData.title,
       priority: todoData.priority,
       sendNotification: todoData.sendNotification,
+      notifyBefore: todoData.notifyBefore,
       subTodos: subTodosData,
       description: todoData.description,
       emoji: null,

@@ -1,8 +1,10 @@
 import { AppInput, DeadlineInput } from "@components/atoms/form";
+import { useToastContext } from "@hooks/useToastContext";
 import { MutateTodoScreen, StackNavigation } from "@navigation";
 import { useNavigation } from "@react-navigation/native";
 import { getUISize } from "@styles";
-import { Todo, TodoFormUI } from "@utils/schema";
+import { allowedNotifyBefore } from "@utils/constants";
+import { NotificationChangeType, Todo, TodoFormUI } from "@utils/schema";
 import { todoValidationSchema } from "@utils/validations";
 import { Formik } from "formik";
 import React from "react";
@@ -11,7 +13,6 @@ import AddSubTodo from "./AddSubTodo";
 import DescriptionRow from "./DescriptionRow";
 import NotificationRow from "./NotificationRow";
 import PriorityPicker from "./PriorityPicker";
-import { useToastContext } from "@hooks/useToastContext";
 
 interface AddTodoFormProps {
   todo?: Todo;
@@ -24,12 +25,29 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
     const { showToast } = useToastContext();
     const navigation = useNavigation<StackNavigation>();
 
+    const getNextNotifyBeforeTime = () => {
+      const currentTime = new Date().getTime();
+      // @ts-ignore
+      let { deadline, notifyBefore } = ref.current.values;
+
+      deadline = new Date(deadline).getTime();
+
+      const notifyTimes = allowedNotifyBefore.filter(
+        (notifyTime) => deadline - notifyTime * 60 * 1000 > currentTime
+      );
+      const currentIndex = notifyTimes.indexOf(notifyBefore);
+      const nextTime = notifyTimes[(currentIndex + 1) % notifyTimes.length];
+
+      return nextTime;
+    };
+
     const initialValues = {
       title: todo?.title ?? "",
       subTodos: todo?.subTodos ?? [],
       priority: todo?.priority ?? "MEDIUM",
       deadline: todo?.deadline ?? null,
       sendNotification: todo?.sendNotification ?? false,
+      notifyBefore: todo?.notifyBefore ?? 15,
       description: todo?.description ?? "",
     } as TodoFormUI;
 
@@ -72,20 +90,28 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
               <DeadlineInput
                 value={values.deadline}
                 error={errors.deadline}
-                onSubmit={(newDeadline: string) =>
-                  setFieldValue("deadline", newDeadline)
-                }
+                onSubmit={(newDeadline: string | null) => {
+                  if (newDeadline === null) {
+                    return setFieldValue("sendNotification", false);
+                  }
+                  setFieldValue("deadline", newDeadline);
+                }}
               />
               <NotificationRow
-                value={values.sendNotification}
-                onChange={(value: boolean) => {
-                  if (values.deadline === null) {
+                sendNotificationValue={values.sendNotification}
+                notifyBeforeValue={values.notifyBefore}
+                getNextNotifyBeforeTime={getNextNotifyBeforeTime}
+                onChange={(
+                  value: boolean | number,
+                  type: NotificationChangeType
+                ) => {
+                  if (type === "sendNotification" && values.deadline === null) {
                     return showToast?.({
                       message: "please set the deadline first",
                       type: "error",
                     });
                   }
-                  setFieldValue("sendNotification", value);
+                  setFieldValue(type, value);
                 }}
               />
               <DescriptionRow

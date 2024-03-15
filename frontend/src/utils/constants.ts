@@ -10,6 +10,7 @@ export const seedData: QuickTickDayData = {
       title: "Complete project",
       priority: "HIGH",
       sendNotification: true,
+      notifyBefore: 15,
       subTodos: [
         // {
         //   id: "asfasf",
@@ -39,6 +40,7 @@ export const seedData: QuickTickDayData = {
       title: "Buy groceries",
       priority: "MEDIUM",
       sendNotification: false,
+      notifyBefore: 15,
       subTodos: [
         // {
         //   id: "xcvxcvxcv",
@@ -68,6 +70,7 @@ export const seedData: QuickTickDayData = {
       title: "Workout",
       priority: "HIGH",
       sendNotification: true,
+      notifyBefore: 15,
       subTodos: [
         {
           id: "ewrwe2",
@@ -104,6 +107,7 @@ export const seedData: QuickTickDayData = {
       title: "Read book",
       priority: "MEDIUM",
       sendNotification: false,
+      notifyBefore: 15,
       subTodos: [
         {
           id: "gfhfghf",
@@ -141,6 +145,7 @@ export const seedData: QuickTickDayData = {
       title: "Learn new skill",
       priority: "LOW",
       sendNotification: false,
+      notifyBefore: 15,
       subTodos: [
         {
           id: "213was",
@@ -185,6 +190,8 @@ export const DAYS = [
   "friday",
   "saturday",
 ];
+
+export const allowedNotifyBefore = [15, 20, 25, 30, 40, 50, 75, 5, 10];
 
 export const SETTINGS_KEY = "SETTINGS";
 export const DB_KEY = "DAY_DATA";

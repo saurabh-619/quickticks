@@ -29,12 +29,15 @@ const scheduleNotification = async (todo: Todo) => {
     }
 
     const deadline = new Date(todo.deadline);
-    const reminderTime = new Date(deadline.getTime() - 15 * 60 * 1000);
+    const notifyBefore = todo.notifyBefore ?? 15;
+    const reminderTime = new Date(
+      deadline.getTime() - notifyBefore * 60 * 1000
+    );
 
     await Notification.scheduleNotificationAsync({
       content: {
-        title: "Knock knock⏰",
-        body: "Hey, don't forget! Your todo is just 15 minutes away. You've got this! 🌟📝",
+        title: "Knock knock",
+        body: `Hey, don't forget! Your todo is just ${notifyBefore} minutes away. You've got this! 📝`,
         badge: 1,
         data: { todoId },
       },
@@ -44,7 +47,9 @@ const scheduleNotification = async (todo: Todo) => {
       identifier: todo.id,
     });
 
-    console.log(`notification scheduled for todoId -  ${todoId}`);
+    console.log(
+      `notification scheduled for todoId (before - ${notifyBefore} minutes) -  ${todoId}`
+    );
   } catch (error) {
     console.error(
       `Failed to schedule notification for todo - ${todoId}\n`,
