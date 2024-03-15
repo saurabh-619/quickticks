@@ -4,7 +4,8 @@ import { useNavigation } from "@react-navigation/native";
 import { getUISize } from "@styles";
 import { COLORS, FONTFAMILY, FONTSIZES } from "@theme";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
+import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
 
 const EmptyTodoList = () => {
   const navigation = useNavigation<StackNavigation>();
@@ -12,12 +13,16 @@ const EmptyTodoList = () => {
     navigation.navigate("ADD_TODO", { descriptionText: undefined });
 
   return (
-    <View style={styles.container}>
+    <Animated.View
+      style={styles.container}
+      entering={FadeInDown}
+      exiting={FadeOutDown}
+    >
       <Text style={styles.noTodoText}>
         The calm before the productivity storm! Ready to kickstart your day?
       </Text>
       <LinkText onPress={handleAddNewTodoPress} text="+ add now" underline />
-    </View>
+    </Animated.View>
   );
 };
 
