@@ -71,11 +71,7 @@ const AddSubTodo: React.FC<AddSubTodoProps> = ({
     <ErrorWrapper error={error}>
       <View style={styles.container}>
         <View>
-          <ScalableTouchView
-            onPress={showModal}
-            style={styles.headerWrapper}
-            animatedScale={0.99}
-          >
+          <ScalableTouchView onPress={showModal} style={styles.headerWrapper}>
             <Text style={styles.placeholder}>
               break it down into smaller steps...
             </Text>
