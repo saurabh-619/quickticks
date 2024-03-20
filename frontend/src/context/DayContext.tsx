@@ -13,6 +13,7 @@ import { QuickTickDayData, SubTodo, Todo, TodoFormUI } from "@utils/schema";
 import React, { useEffect, useMemo, useState } from "react";
 
 type DayContextType = {
+  isDBLoading: boolean;
   dayData: QuickTickDayData | null;
   markATodoCompleted: ((id: string) => void) | null;
   markATodoUncompleted: ((id: string) => void) | null;
@@ -24,6 +25,7 @@ type DayContextType = {
 };
 
 const defaultValue: DayContextType = {
+  isDBLoading: false,
   dayData: null,
   markATodoCompleted: null,
   markATodoUncompleted: null,
@@ -364,6 +366,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
 
   const contextData = useMemo(
     () => ({
+      isDBLoading,
       dayData,
       markATodoCompleted,
       markATodoUncompleted,
@@ -373,7 +376,7 @@ export const DayProvider: React.FC<{ children?: React.ReactNode }> = ({
       editATodo,
       deleteATodo,
     }),
-    [dayData]
+    [isDBLoading, dayData]
   );
 
   return (

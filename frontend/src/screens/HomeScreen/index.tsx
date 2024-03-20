@@ -5,11 +5,13 @@ import React from "react";
 import { EmptyTodoList, Header, TodoList } from "./components";
 
 const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
-  const { dayData } = useDayContext();
+  const { dayData, isDBLoading } = useDayContext();
 
   const handleAddTodo = () => {
     navigation.push("ADD_TODO", { descriptionText: "" });
   };
+
+  if (isDBLoading) return null;
 
   return (
     <Layout>
