@@ -8,7 +8,7 @@ export const appStyleConstants = {
 };
 
 export const statusBarStyleProps: StatusBarProps = {
-  animated: true,
   backgroundColor: COLORS.neutral.default,
-  style: "inverted",
+  translucent: true,
+  style: "light",
 };
