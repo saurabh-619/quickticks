@@ -191,7 +191,7 @@ export const DAYS = [
   "saturday",
 ];
 
-export const allowedNotifyBefore = [15, 20, 25, 30, 40, 50, 75, 5, 10];
+export const allowedNotifyBefore = [15, 20, 25, 30, 40, 50, 75, 1, 2, 5, 10];
 
 export const SETTINGS_KEY = "SETTINGS";
 export const DB_KEY = "DAY_DATA";
