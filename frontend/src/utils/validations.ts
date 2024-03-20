@@ -34,7 +34,7 @@ export const todoValidationSchema = Yup.object().shape({
     .nullable()
     .min(new Date(), "deadline must be in the future"),
   sendNotification: Yup.boolean().notRequired().default(false),
-  notifyBefore: Yup.boolean(),
+  notifyBefore: Yup.number().default(15),
   description: Yup.string()
     .notRequired()
     .trim()

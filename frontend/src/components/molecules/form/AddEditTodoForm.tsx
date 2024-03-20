@@ -27,8 +27,20 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
 
     const getNextNotifyBeforeTime = () => {
       const currentTime = new Date().getTime();
+
+      // @ts-ignore
+      if (!ref?.current) {
+        console.log("no current");
+        return 0;
+      }
+
       // @ts-ignore
       let { deadline, notifyBefore } = ref.current.values;
+
+      if (!deadline) {
+        console.log("no deadline");
+        return 0;
+      }
 
       deadline = new Date(deadline).getTime();
 
@@ -38,7 +50,7 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
       const currentIndex = notifyTimes.indexOf(notifyBefore);
       const nextTime = notifyTimes[(currentIndex + 1) % notifyTimes.length];
 
-      return nextTime;
+      return nextTime ?? 0;
     };
 
     const initialValues = {
@@ -47,7 +59,7 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
       priority: todo?.priority ?? "MEDIUM",
       deadline: todo?.deadline ?? null,
       sendNotification: todo?.sendNotification ?? false,
-      notifyBefore: todo?.notifyBefore ?? 15,
+      notifyBefore: todo?.notifyBefore ?? getNextNotifyBeforeTime(),
       description: todo?.description ?? "",
     } as TodoFormUI;
 
@@ -92,7 +104,7 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
                 error={errors.deadline}
                 onSubmit={(newDeadline: string | null) => {
                   if (newDeadline === null) {
-                    return setFieldValue("sendNotification", false);
+                    setFieldValue("sendNotification", false);
                   }
                   setFieldValue("deadline", newDeadline);
                 }}
