@@ -30,7 +30,6 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
 
       // @ts-ignore
       if (!ref?.current) {
-        console.log("no current");
         return 0;
       }
 
@@ -38,7 +37,6 @@ const AddEditTodoForm = React.forwardRef<any, AddTodoFormProps>(
       let { deadline, notifyBefore } = ref.current.values;
 
       if (!deadline) {
-        console.log("no deadline");
         return 0;
       }
 
