@@ -1,5 +1,6 @@
 import * as Notification from "expo-notifications";
 import { Todo } from "./schema";
+import { allowedNotifyBefore } from "./constants";
 
 const requestForNotificationPermissions = async () => {
   const { status } = await Notification.requestPermissionsAsync();
@@ -24,7 +25,10 @@ const scheduleNotification = async (todo: Todo) => {
   try {
     if (!todo.deadline) return;
 
-    if (!todo.sendNotification) {
+    if (
+      !todo.sendNotification ||
+      !allowedNotifyBefore.includes(todo.notifyBefore)
+    ) {
       return cancelNotification(todo.id);
     }
 
