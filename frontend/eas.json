@@ -18,6 +18,11 @@
     "production": {}
   },
   "submit": {
-    "production": {}
+    "production": {
+      "android": {
+        "serviceAccountKeyPath": "./no-git/quickticks-google-service-key.json",
+        "track": "internal"
+      }
+    }
   }
 }
