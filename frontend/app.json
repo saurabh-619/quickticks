@@ -2,7 +2,7 @@
   "expo": {
     "name": "quickticks",
     "slug": "quickticks",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "owner": "saurabh107",
     "githubUrl": "https://github.com/saurabh-619/quickticks",
@@ -23,7 +23,7 @@
         "backgroundColor": "#21242A"
       },
       "package": "com.avanlabs.quickticks",
-      "versionCode": 2
+      "versionCode": 4
     },
     "web": {
       "favicon": "./assets/images/icon.png"

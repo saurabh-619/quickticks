@@ -30,12 +30,12 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
         </FadeView>
         <View style={styles.wrapper}>
           <FadeView delay={500}>
-            <Text style={styles.title}>welcome to quicktick!</Text>
+            <Text style={styles.title}>welcome to quickticks!</Text>
           </FadeView>
           <FadeView delay={800}>
             <Text style={styles.body}>
               experience elegance and simplicity in task management. stay
-              organized, stay productive. let quicktick be your daily companion
+              organized, stay productive. let quickticks be your daily companion
               for achieving tasks with grace and efficiency. ready to embark on
               your productivity journey? let's begin!
             </Text>
