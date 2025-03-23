@@ -13,13 +13,6 @@ export const seedData: QuickTickDayData = {
       notifyBefore: 15,
       subTodos: [
         // {
-        //   id: "asfasf",
-        //   title: "Write code",
-        //   completedAt: "2024-02-09T08:00:00Z",
-        //   updatedAt: null,
-        //   deletedAt: null,
-        // },
-        // {
         //   id: "frgretew",
         //   title: "Test functionality",
         //   completedAt: "2024-02-09T10:00:00Z",
