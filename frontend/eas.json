@@ -1,6 +1,7 @@
 {
   "cli": {
-    "version": ">= 7.4.0"
+    "version": ">= 7.4.0",
+    "appVersionSource": "local"
   },
   "build": {
     "development": {
@@ -15,7 +16,13 @@
         "buildType": "apk"
       }
     },
-    "production": {}
+    "production": {
+      "distribution": "store",
+      "android": {
+        "buildType": "app-bundle",
+        "autoIncrement": "version"
+      }
+    }
   },
   "submit": {
     "production": {

@@ -2,7 +2,7 @@
   "expo": {
     "name": "quickticks",
     "slug": "quickticks",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "owner": "saurabh107",
     "githubUrl": "https://github.com/saurabh-619/quickticks",
@@ -13,7 +13,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#21242A"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true
     },
